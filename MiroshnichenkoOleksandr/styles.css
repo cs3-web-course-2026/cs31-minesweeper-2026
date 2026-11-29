@@ -2,7 +2,7 @@
   --board-columns: 9;
   --cell-size: clamp(1.75rem, 8vw, 2.5rem);
   --cell-font-size: clamp(0.9rem, 4vw, 1.25rem);
-  --counter-font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+  --counter-font-size: clamp(1rem, 4vw, 1.5rem);
   --border-width: 0.1875rem;
   --bg-page: #2b2b2b;
   --bg-panel: #c0c0c0;
@@ -39,6 +39,19 @@ body {
   padding: 0.5rem;
 }
 
+/* Сховати текст для звичайних користувачів, залишити для скринрідерів */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .game-container {
   display: flex;
   flex-direction: column;
@@ -60,23 +73,27 @@ body {
   padding: 0.5rem 0.75rem;
   background-color: var(--bg-panel);
   border-top: var(--border-width) solid var(--border-dark);
-  border-left: var(--border-width) solid var(--border-dark);
+  border-left: var(--border-width) solid var(--dark-dark);
   border-right: var(--border-width) solid var(--border-light);
   border-bottom: var(--border-width) solid var(--border-light);
 }
 
 .counter {
-  padding: 0.25rem 0.4rem;
+  display: inline-block;
+  min-width: 2.8rem;
+  text-align: center;
+  padding: 0.25rem 0.5rem;
   background-color: var(--bg-counter);
   color: var(--color-counter);
   font-family: 'Courier New', Courier, monospace;
   font-size: var(--counter-font-size);
   font-weight: 700;
-  white-space: nowrap;
+  letter-spacing: 0.1rem;
 }
 
 .restart-button {
   display: flex;
+  flex: 0 0 auto;
   justify-content: center;
   align-items: center;
   width: 2.5rem;
@@ -102,6 +119,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+  width: 100%;
 }
 
 .board {

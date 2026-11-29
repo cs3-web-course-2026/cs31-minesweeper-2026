@@ -9,9 +9,13 @@
   <body>
     <div class="game-container">
       <header class="status-bar">
-        <span id="mine-counter" class="counter">Mines remaining: 010</span>
+        <span id="mine-counter" class="counter">
+          <span class="sr-only">Mines remaining:</span> 010
+        </span>
         <button type="button" class="restart-button" aria-label="Restart game">🙂</button>
-        <span id="timer" class="counter">Elapsed time: 000</span>
+        <span id="timer" class="counter">
+          <span class="sr-only">Elapsed time:</span> 000
+        </span>
       </header>
 
       <main class="board-wrapper">
@@ -113,7 +117,7 @@
           <button type="button" class="cell cell-closed" aria-label="Row 9, column 6, closed"></button>
           <button type="button" class="cell cell-closed" aria-label="Row 9, column 7, closed"></button>
           <button type="button" class="cell cell-closed" aria-label="Row 9, column 8, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 19, closed"></button>
+          <button type="button" class="cell cell-closed" aria-label="Row 9, column 9, closed"></button>
         </div>
         <p id="game-message" class="game-message" role="status" aria-live="polite">Static Board Preview (Lab 1)</p>
       </main>
