@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Адаптивний інтерфейс гри Сапер" />
+    <title>Minesweeper — Сапер</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">✹</span>
+          <div>
+            <p class="eyebrow">Класична гра</p>
+            <h1>Minesweeper</h1>
+          </div>
+        </div>
+
+        <section class="game-stats" aria-label="Статистика гри">
+          <div class="stat">
+            <span class="stat-label">Міни</span>
+            <strong class="digital-number">010</strong>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-label">Час</span>
+            <strong class="digital-number">042</strong>
+          </div>
+        </section>
+
+        <button class="new-game" type="button">
+          <span aria-hidden="true">↻</span>
+          Нова гра
+        </button>
+      </header>
+
+      <section class="board-card" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">Рівень: початківець</p>
+            <h2 id="board-title">Знайди всі міни</h2>
+          </div>
+          <span class="status-badge"><i></i> Гра триває</span>
+        </div>
+
+        <div class="board" role="grid" aria-label="Ігрове поле Сапера">
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Порожня відкрита клітинка"></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-green">2</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Порожня відкрита клітинка"></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
+
+          <button class="cell flagged" role="gridcell" aria-label="Прапорець"><span aria-hidden="true">⚑</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-green">2</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell flagged" role="gridcell" aria-label="Прапорець на міні"><span aria-hidden="true">⚑</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-green">2</span></button>
+          <button class="cell mine" role="gridcell" aria-label="Міна"><span aria-hidden="true">✹</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
+          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
+          <button class="cell flagged-wrong" role="gridcell" aria-label="Неправильний прапорець"><span aria-hidden="true">⚑</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+          <button class="cell mine-hit" role="gridcell" aria-label="Міна, на яку натиснули"><span aria-hidden="true">✹</span></button>
+          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
+        </div>
+
+        <footer class="legend" aria-label="Позначення станів клітинок">
+          <span><i class="legend-cell covered"></i> Закрита</span>
+          <span><i class="legend-cell revealed"></i> Відкрита</span>
+          <span><i class="legend-cell flagged">⚑</i> Прапорець</span>
+          <span><i class="legend-cell mine">✹</i> Міна</span>
+        </footer>
+      </section>
+
+      <p class="tip"><span aria-hidden="true">💡</span> Ліва кнопка — відкрити клітинку&nbsp; · &nbsp;Права кнопка — встановити прапорець</p>
+    </main>
+    <script>
+      const cells = [...document.querySelectorAll('.cell')];
+      const newGame = document.querySelector('.new-game');
+      const counter = document.querySelectorAll('.digital-number')[0];
+      const clock = document.querySelectorAll('.digital-number')[1];
+      const status = document.querySelector('.status-badge');
+      const initial = cells.map(c => ({ className: c.className, html: c.innerHTML, label: c.getAttribute('aria-label') }));
+      const mines = new Set([12, 34, 35, 7, 18, 27, 30, 4, 22, 31]);
+      let flags = 0, seconds = 0, stopped = false, timer;
+
+      function stats() {
+        counter.textContent = String(10 - flags).padStart(3, '0');
+        clock.textContent = String(seconds).padStart(3, '0');
+      }
+      function message(text, color) {
+        status.innerHTML = '<i></i> ' + text;
+        status.style.color = color;
+      }
+      function openCell(cell, index) {
+        if (stopped || cell.classList.contains('revealed') || cell.classList.contains('flagged')) return;
+        if (mines.has(index)) {
+          cell.className = 'cell mine-hit'; cell.innerHTML = '<span>✹</span>'; stopped = true;
+          cells.forEach((other, i) => { if (mines.has(i)) { other.className = 'cell mine'; other.innerHTML = '<span>✹</span>'; } });
+          clearInterval(timer); message('Гру програно', '#ff8ca0'); return;
+        }
+        cell.className = 'cell revealed';
+        cell.innerHTML = '<span class="number-blue">' + ((index % 3) + 1) + '</span>';
+      }
+      cells.forEach((cell, index) => {
+        cell.addEventListener('click', () => openCell(cell, index));
+        cell.addEventListener('contextmenu', event => {
+          event.preventDefault();
+          if (stopped || cell.classList.contains('revealed')) return;
+          if (cell.classList.contains('flagged')) { cell.className = 'cell covered'; cell.innerHTML = ''; flags--; }
+          else if (flags < 10) { cell.className = 'cell flagged'; cell.innerHTML = '<span>⚑</span>'; flags++; }
+          stats();
+        });
+      });
+      function reset() {
+        cells.forEach(cell => {
+          cell.className = 'cell covered';
+          cell.innerHTML = '';
+          cell.setAttribute('aria-label', 'Закрита клітинка');
+        });
+        flags = 0; seconds = 0; stopped = false; message('Гра триває', '#8df1c5'); stats(); clearInterval(timer);
+        timer = setInterval(() => { if (!stopped) { seconds++; stats(); } }, 1000);
+      }
+      newGame.addEventListener('click', reset);
+      reset();
+    </script>
+  </body>
+</html>
