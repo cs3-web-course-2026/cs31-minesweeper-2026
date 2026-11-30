@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #e9eef3;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.game {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
+  max-width: 100%;
+}
+
+.game__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.game__indicator {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.game__start {
+  padding: .5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.game__start:hover { background: #1a5fb4; }
+
+.game__board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(28px, 1fr));
+  gap: 4px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+}
+
+/* Стани клітинок */
+.cell--closed { background: #b7c4d0; }
+.cell--closed:hover { background: #a3b3c2; }
+.cell--open { background: #dfe6ec; cursor: default; }
+.cell--flag { background: #ffd66b; }
+.cell--flag-mine { background: #ff9f43; }
+.cell--mine { background: #ff6b6b; cursor: default; }
+.cell--mine-hit { background: #d63031; color: #fff; }
+
+@media (max-width: 480px) {
+  .game__board { grid-template-columns: repeat(10, minmax(24px, 1fr)); }
+}
