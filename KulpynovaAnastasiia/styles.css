@@ -96,7 +96,7 @@ body {
   color: #fff;
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .game-board {
     grid-template-columns: repeat(10, minmax(24px, 1fr));
   }
