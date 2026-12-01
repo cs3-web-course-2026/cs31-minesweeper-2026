@@ -44,6 +44,8 @@ body {
   color: #fff;
   cursor: pointer;
   font-weight: 600;
+  position: relative;
+  z-index: 101;
 }
 
 .game-start:hover {
@@ -57,6 +59,10 @@ body {
   background: #dfe6ec;
   padding: 4px;
   border-radius: 8px;
+}
+
+.game-board.is-locked {
+  pointer-events: none;
 }
 
 .cell {
@@ -74,11 +80,15 @@ body {
   padding: 0;
 }
 
+.cell:disabled {
+  cursor: default;
+}
+
 .cell-closed {
   background: #b7c4d0;
 }
 
-.cell-closed:hover {
+.cell-closed:hover:not(:disabled) {
   background: #a3b3c2;
 }
 
@@ -123,6 +133,8 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  padding: 1rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
