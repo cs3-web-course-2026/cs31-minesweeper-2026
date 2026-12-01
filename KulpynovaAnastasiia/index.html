@@ -14,10 +14,9 @@
       <div class="game-indicator" id="timer">⏱ 000</div>
     </header>
 
-    <!-- Банер стану гри без перекриття поля -->
-    <div class="game-status-banner" id="game-overlay" role="status" aria-live="polite">
-      <span class="overlay-text" id="overlay-text">Ви програли! Ви натрапили на міну 💥</span>
-      <button class="overlay-btn" id="restart-btn" type="button">Грати знову</button>
+    <div class="game-status-banner" id="status-banner" role="status" aria-live="polite">
+      <span class="status-text" id="status-text"></span>
+      <button class="status-restart-btn" id="restart-btn" type="button">Грати знову</button>
     </div>
 
     <section class="game-board" id="game-board" aria-label="Ігрове поле"></section>
