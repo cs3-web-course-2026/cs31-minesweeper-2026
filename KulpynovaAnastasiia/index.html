@@ -8,23 +8,12 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; background: #e9eef3; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
     
-    .game { 
-      background: #fff; 
-      border-radius: 12px; 
-      padding: 1rem; 
-      box-shadow: 0 4px 16px rgb(0 0 0 / 10%); 
-      max-width: 100%; 
-      position: relative; 
-      overflow: hidden;
-    }
-
+    .game { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 16px rgb(0 0 0 / 10%); max-width: 100%; position: relative; overflow: hidden; }
     .game-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
     .game-indicator { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1.2rem; }
     .game-start { padding: 0.5rem 1rem; border: none; border-radius: 8px; background: #2c7be5; color: #fff; cursor: pointer; font-weight: 600; }
-    .game-start:hover { background: #1a5fb4; }
     
     .game-board { display: grid; grid-template-columns: repeat(10, 30px); gap: 4px; background: #dfe6ec; padding: 4px; border-radius: 8px; }
-    
     .cell { width: 30px; height: 30px; border: none; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; user-select: none; padding: 0; }
     
     .cell-closed { background: #b7c4d0; }
@@ -43,7 +32,6 @@
     .cell-open[data-value="7"] { color: #212121; }
     .cell-open[data-value="8"] { color: #757575; }
 
-    /* Екран завершення гри */
     .game-overlay {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
@@ -54,18 +42,13 @@
       align-items: center;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
+      transition: opacity 0.2s ease;
       z-index: 100;
     }
     
-    .game-overlay.show { 
-      opacity: 1; 
-      visibility: visible; 
-    }
-    
+    .game-overlay.show { opacity: 1; visibility: visible; }
     .overlay-title { font-size: 1.8rem; font-weight: bold; margin-bottom: 1rem; color: #333; text-align: center; }
     .overlay-btn { padding: 0.75rem 1.5rem; font-size: 1.2rem; cursor: pointer; background: #2c7be5; color: white; border: none; border-radius: 8px; font-weight: bold; }
-    .overlay-btn:hover { background: #1a5fb4; }
   </style>
 </head>
 <body>
@@ -78,9 +61,8 @@
     
     <section class="game-board" id="game-board"></section>
 
-    <!-- Цей блок з'явиться при програші -->
     <div class="game-overlay" id="game-overlay">
-      <div class="overlay-title" id="overlay-text">Бум! Ви натрапили на міну 💥</div>
+      <div class="overlay-title" id="overlay-text"></div>
       <button class="overlay-btn" onclick="startNewGame()">Грати знову</button>
     </div>
   </main>
@@ -178,7 +160,6 @@
     }
 
     function openCell(r, c) {
-      // Якщо гра не в процесі - ігноруємо клік
       if (gameState.status !== 'process') return;
       
       const cell = board[r][c];
@@ -187,12 +168,11 @@
       cell.state = 'opened'; 
       updateCellDisplay(r, c);
       
-      // ПЕРЕВІРКА НА МІНУ
       if (cell.type === 'mine') {
         updateCellDisplay(r, c); 
         cell.classList.add('cell-mine-hit'); 
         gameOver(false); 
-        return; // <-- ЦЕЙ RETURN ЗУПИНЯЄ ПОДАЛЬШЕ ВИКОНАННЯ
+        return;
       }
       
       if (cell.neighborMines === 0) {
@@ -208,7 +188,6 @@
 
     function toggleFlag(r, c) {
       if (gameState.status !== 'process') return;
-      
       const cell = board[r][c];
       if (cell.state === 'opened') return;
       if (cell.state === 'closed') { if (flagsPlaced < gameState.minesCount) { cell.state = 'flagged'; flagsPlaced++; } }
@@ -228,13 +207,12 @@
 
     function gameOver(isWin) {
       gameState.status = isWin ? 'win' : 'lose';
-      clearInterval(gameState.timerId); // Зупиняємо таймер
+      clearInterval(gameState.timerId);
       
       if (isWin) {
         overlayText.textContent = 'Вітаємо! Ви перемогли! 🎉';
       } else {
         overlayText.textContent = 'Бум! Ви натрапили на міну 💥';
-        // Показуємо всі міни на полі
         for (let r = 0; r < gameState.rows; r++) {
           for (let c = 0; c < gameState.cols; c++) {
             if (board[r][c].type === 'mine' && board[r][c].state !== 'flagged') {
@@ -244,12 +222,11 @@
           }
         }
       }
-      // Показуємо вікно поверх гри
       overlay.classList.add('show');
     }
 
     function startNewGame() {
-      overlay.classList.remove('show'); // Ховаємо вікно
+      overlay.classList.remove('show');
       gameState.status = 'process'; 
       gameState.gameTime = 0; 
       flagsPlaced = 0;
@@ -260,7 +237,6 @@
       startTimer();
     }
 
-    // Події
     boardElement.addEventListener('click', (e) => {
       if (e.target.classList.contains('cell')) {
         openCell(parseInt(e.target.dataset.row), parseInt(e.target.dataset.col));
@@ -275,8 +251,6 @@
     });
 
     startBtn.addEventListener('click', startNewGame);
-    
-    // Запуск гри при старті
     startNewGame();
   </script>
 </body>
