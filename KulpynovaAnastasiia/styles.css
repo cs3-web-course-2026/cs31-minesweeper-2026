@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #edf2f7;
+  color: #263445;
+}
+
+.game {
+  width: 100%;
+  max-width: 550px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+}
+
+h1 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.game-indicator {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #3478c0;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #245d96;
+}
+
+button:focus-visible {
+  outline: 3px solid #f0b429;
+  outline-offset: 2px;
+}
+
+#message {
+  min-height: 24px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  border: 1px solid #a9b8c7;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: clamp(12px, 4vw, 20px);
+  cursor: pointer;
+  user-select: none;
+}
+
+.cell-closed {
+  background: #b7c4d0;
+}
+
+.cell-closed:hover {
+  background: #a3b3c2;
+}
+
+.cell-open {
+  background: #dfe6ec;
+  cursor: default;
+}
+
+.cell-flag {
+  background: #ffd66b;
+}
+
+.cell-mine {
+  background: #ff6b6b;
+  cursor: default;
+}
+
+.cell-mine-hit {
+  background: #d63031;
+  color: #ffffff;
+}
+
+.cell-open[data-value="1"] {
+  color: #1976d2;
+}
+
+.cell-open[data-value="2"] {
+  color: #388e3c;
+}
+
+.cell-open[data-value="3"] {
+  color: #d32f2f;
+}
+
+.cell-open[data-value="4"] {
+  color: #7b1fa2;
+}
+
+.cell-open[data-value="5"] {
+  color: #ff8f00;
+}
+
+.cell-open[data-value="6"] {
+  color: #0097a7;
+}
+
+.cell-open[data-value="7"] {
+  color: #212121;
+}
+
+.cell-open[data-value="8"] {
+  color: #757575;
+}
+
+.game-over {
+  opacity: 0.85;
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 8px;
+  }
+
+  .game {
+    padding: 12px;
+  }
+
+  .game-header {
+    justify-content: center;
+  }
+
+  .game-board {
+    gap: 2px;
+  }
+
+  .cell {
+    border-radius: 2px;
+  }
+}
