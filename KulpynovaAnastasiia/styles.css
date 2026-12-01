@@ -18,7 +18,7 @@ body {
   width: 100%;
   max-width: 550px;
   padding: 24px;
-  background: #ffffff;
+  background: #fff;
   border-radius: 12px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
 }
@@ -151,7 +151,7 @@ button:focus-visible {
   opacity: 0.85;
 }
 
-@media screen and (max-width: 480px) {
+@media (width <= 480px) {
   body {
     padding: 8px;
   }
