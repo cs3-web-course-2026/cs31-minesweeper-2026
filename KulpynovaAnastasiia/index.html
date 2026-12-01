@@ -14,13 +14,13 @@
       <div class="game-indicator" id="timer">⏱ 000</div>
     </header>
 
-    <section class="game-board" id="game-board" aria-label="Ігрове поле"></section>
-
-    <!-- Вікно, яке з'явиться при програші -->
-    <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-live="polite">
-      <div class="overlay-text" id="overlay-text">Ви програли! Ви натрапили на міну 💥</div>
+    <!-- Банер стану гри без перекриття поля -->
+    <div class="game-status-banner" id="game-overlay" role="status" aria-live="polite">
+      <span class="overlay-text" id="overlay-text">Ви програли! Ви натрапили на міну 💥</span>
       <button class="overlay-btn" id="restart-btn" type="button">Грати знову</button>
     </div>
+
+    <section class="game-board" id="game-board" aria-label="Ігрове поле"></section>
   </main>
 
   <script src="./script.js"></script>
