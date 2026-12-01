@@ -31,11 +31,11 @@
     .cell-open[data-value="7"] { color: #212121; }
     .cell-open[data-value="8"] { color: #757575; }
 
-    /* Стиль для повідомлення про кінець гри */
+    /* Вікно кінця гри */
     .game-overlay {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -46,7 +46,8 @@
       color: #333;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s;
+      transition: opacity 0.2s;
+      z-index: 10;
     }
     .game-overlay.show { opacity: 1; pointer-events: auto; }
     .game-overlay button { margin-top: 1rem; padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; background: #2c7be5; color: white; border: none; border-radius: 8px; }
@@ -62,7 +63,6 @@
     
     <section class="game-board" id="game-board"></section>
 
-    <!-- Вікно кінця гри -->
     <div class="game-overlay" id="game-overlay">
       <div id="overlay-text"></div>
       <button onclick="startNewGame()">Грати знову</button>
@@ -125,7 +125,10 @@
       gameState.gameTime = 0;
       updateTimerDisplay();
       gameState.timerId = setInterval(() => {
-        if (gameState.status === 'process') { gameState.gameTime++; updateTimerDisplay(); }
+        if (gameState.status === 'process') { 
+            gameState.gameTime++; 
+            updateTimerDisplay(); 
+        }
       }, 1000);
     }
 
@@ -159,7 +162,7 @@
     }
 
     function openCell(r, c) {
-      // Якщо гра закінчена - ігноруємо кліки
+      // Блокуємо гру після завершення
       if (gameState.status !== 'process') return;
       
       const cell = board[r][c];
@@ -168,13 +171,15 @@
       cell.state = 'opened'; 
       updateCellDisplay(r, c);
       
+      // ПЕРЕВІРКА НА МІНУ (найголовніше)
       if (cell.type === 'mine') {
         updateCellDisplay(r, c); 
         cell.classList.add('cell-mine-hit'); 
         gameOver(false); 
-        return;
+        return; // ЗУПИНЯЄМО виконання, щоб не було рекурсії
       }
       
+      // Рекурсія для порожніх клітинок
       if (cell.neighborMines === 0) {
         for (let dr = -1; dr <= 1; dr++) {
           for (let dc = -1; dc <= 1; dc++) {
@@ -187,7 +192,6 @@
     }
 
     function toggleFlag(r, c) {
-      // Якщо гра закінчена - ігноруємо кліки
       if (gameState.status !== 'process') return;
       
       const cell = board[r][c];
@@ -209,13 +213,13 @@
 
     function gameOver(isWin) {
       gameState.status = isWin ? 'win' : 'lose';
-      clearInterval(gameState.timerId); // Зупиняємо таймер
+      clearInterval(gameState.timerId); // Зупиняємо таймер!
       
       if (isWin) {
         overlayText.textContent = 'Вітаємо! Ви перемогли! 🎉';
       } else {
         overlayText.textContent = 'Бум! Ви натрапили на міну 💥';
-        // Показуємо всі міни на полі
+        // Показуємо всі міни
         for (let r = 0; r < gameState.rows; r++) {
           for (let c = 0; c < gameState.cols; c++) {
             if (board[r][c].type === 'mine' && board[r][c].state !== 'flagged') {
@@ -225,12 +229,12 @@
           }
         }
       }
-      overlay.classList.add('show'); // Показуємо вікно
+      overlay.classList.add('show'); // Показуємо екран програшу
     }
 
-    // Функція для перезапуску (викликається з кнопки на оверлеї та з хедера)
+    // Функція для перезапуску
     function startNewGame() {
-      overlay.classList.remove('show'); // Ховаємо вікно
+      overlay.classList.remove('show'); // Ховаємо екран
       gameState.status = 'process'; 
       gameState.gameTime = 0; 
       flagsPlaced = 0;
@@ -257,7 +261,7 @@
 
     startBtn.addEventListener('click', startNewGame);
     
-    // Ініціалізація при завантаженні
+    // Ініціалізація
     startNewGame();
   </script>
 </body>
