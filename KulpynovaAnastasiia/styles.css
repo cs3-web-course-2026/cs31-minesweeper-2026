@@ -1,25 +1,42 @@
-/* ... ваші попередні стилі ... */
+/* Стани клітинок */
 
 .cell {
-  /* ... існуючі стилі ... */
-  user-select: none; /* Щоб текст не виділявся при швидких кліках */
+  user-select: none;
 }
 
-/* Стани клітинок */
-.cell-closed { background: #b7c4d0; }
-.cell-closed:hover { background: #a3b3c2; }
-
-.cell-open { 
-  background: #dfe6ec; 
-  cursor: default; 
+.cell-closed {
+  background: #b7c4d0;
 }
 
-.cell-flag { background: #ffd66b; }
-.cell-flag-mine { background: #ff9f43; }
-.cell-mine { background: #ff6b6b; cursor: default; }
-.cell-mine-hit { background: #d63031; color: #fff; }
+.cell-closed:hover {
+  background: #a3b3c2;
+}
+
+.cell-open {
+  background: #dfe6ec;
+  cursor: default;
+}
+
+.cell-flag {
+  background: #ffd66b;
+}
+
+.cell-flag-mine {
+  background: #ff9f43;
+}
+
+.cell-mine {
+  background: #ff6b6b;
+  cursor: default;
+}
+
+.cell-mine-hit {
+  background: #d63031;
+  color: #fff;
+}
 
 /* Кольори для цифр */
+
 .cell-open[data-value="1"] {
   color: #1976d2;
 }
@@ -53,13 +70,27 @@
 }
 
 /* Адаптивність */
+
 @media (width <= 480px) {
   .game {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
-  max-width: 100%;
-  position: relative;
-  overflow: hidden;
+    padding: 0.5rem;
+  }
+
+  .game-header {
+    gap: 0.5rem;
+  }
+
+  .game-indicator {
+    font-size: 1rem;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(10, minmax(24px, 1fr));
+    gap: 3px;
+  }
+
+  .cell {
+    width: 24px;
+    height: 24px;
+  }
 }
