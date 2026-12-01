@@ -54,7 +54,12 @@
 
 /* Адаптивність */
 @media (width <= 480px) {
-  .game-board { 
-    grid-template-columns: repeat(10, minmax(24px, 1fr)); 
-  }
+  .game {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
 }
