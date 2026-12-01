@@ -1,28 +1,48 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minesweeper</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <main class="game">
-    <header class="game-header">
-      <div class="game-indicator" id="flags-counter">🚩 15</div>
-      <button class="game-start" id="start-btn" type="button">Нова гра</button>
-      <div class="game-indicator" id="timer">⏱ 000</div>
-    </header>
-    
-    <section class="game-board" id="game-board"></section>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #e9eef3; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
 
-    <!-- Вікно, яке з'явиться при програші -->
-    <div class="game-overlay" id="game-overlay">
-      <div class="overlay-text">Бум! Ви натрапили на міну 💥</div>
-      <button class="overlay-btn" onclick="startNewGame()">Грати знову</button>
-    </div>
-  </main>
+.game { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 16px rgb(0 0 0 / 10%); max-width: 100%; position: relative; overflow: hidden; }
 
-  <script src="./script.js"></script>
-</body>
-</html>
+.game-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.game-indicator { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1.2rem; }
+.game-start { padding: 0.5rem 1rem; border: none; border-radius: 8px; background: #2c7be5; color: #fff; cursor: pointer; font-weight: 600; }
+.game-start:hover { background: #1a5fb4; }
+
+.game-board { display: grid; grid-template-columns: repeat(10, 30px); gap: 4px; background: #dfe6ec; padding: 4px; border-radius: 8px; }
+
+.cell { width: 30px; height: 30px; border: none; border-radius: 4px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; user-select: none; padding: 0; }
+.cell-closed { background: #b7c4d0; }
+.cell-closed:hover { background: #a3b3c2; }
+.cell-open { background: #fff; cursor: default; box-shadow: inset 0 0 0 1px #dfe6ec; }
+.cell-flag { background: #ffd66b; }
+.cell-mine { background: #ff6b6b; cursor: default; }
+.cell-mine-hit { background: #d63031; color: #fff; }
+
+.cell-open[data-value="1"] { color: #1976d2; }
+.cell-open[data-value="2"] { color: #388e3c; }
+.cell-open[data-value="3"] { color: #d32f2f; }
+.cell-open[data-value="4"] { color: #7b1fa2; }
+.cell-open[data-value="5"] { color: #ff8f00; }
+.cell-open[data-value="6"] { color: #0097a7; }
+.cell-open[data-value="7"] { color: #212121; }
+.cell-open[data-value="8"] { color: #757575; }
+
+/* Вікно програшу */
+.game-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none; /* Блокує кліки, коли приховано */
+  transition: opacity 0.2s ease;
+  z-index: 100;
+  border-radius: 12px;
+}
+.game-overlay.show { opacity: 1; pointer-events: auto; /* Дозволяє кліки на кнопку */ }
+.overlay-text { font-size: 1.5rem; font-weight: bold; color: #d63031; margin-bottom: 1rem; }
+.overlay-btn { padding: 0.75rem 1.5rem; font-size: 1.2rem; cursor: pointer; background: #2c7be5; color: white; border: none; border-radius: 8px; font-weight: bold; }
+.overlay-btn:hover { background: #1a5fb4; }
