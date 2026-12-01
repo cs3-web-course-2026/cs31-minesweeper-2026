@@ -9,18 +9,15 @@
 <body>
   <main class="game">
     <header class="game-header">
-      <div class="game-indicator" aria-label="Кількість прапорців">🚩 0</div>
-      <button class="game-start" type="button">Нова гра</button>
-      <div class="game-indicator" aria-label="Таймер">⏱ 000</div>
+      <div class="game-indicator" id="flags-counter" aria-label="Кількість прапорців">🚩 0</div>
+      <button class="game-start" id="start-btn" type="button">Нова гра</button>
+      <div class="game-indicator" id="timer" aria-label="Таймер">⏱ 000</div>
     </header>
-    <section class="game-board" aria-label="Ігрове поле">
-      <button class="cell cell-closed" type="button"></button>
-      <button class="cell cell-open" type="button">1</button>
-      <button class="cell cell-flag" type="button">🚩</button>
-      <button class="cell cell-flag-mine" type="button">🚩</button>
-      <button class="cell cell-mine" type="button">💣</button>
-      <button class="cell cell-mine-hit" type="button">💥</button>
+    
+    <section class="game-board" id="game-board" aria-label="Ігрове поле">
+      <!-- Сітка буде генеруватися через JavaScript -->
     </section>
   </main>
+  <script src="script.js"></script>
 </body>
 </html>
