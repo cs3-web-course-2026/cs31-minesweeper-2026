@@ -24,7 +24,7 @@ function generateField(rows, cols, minesCount) {
   for (let r = 0; r < rows; r++) {
     const row = [];
     for (let c = 0; c < cols; c++) {
-      row.push({ type: 'empty', state: 'closed', neighborMines: 0 });
+      row.push({ type: 'empty', state: 'closed', neighborMines: 0, hitMine: false });
     }
     newBoard.push(row);
   }
@@ -114,7 +114,7 @@ function renderBoard() {
   }
 }
 
-function updateCellDisplay(r, c, isHitMine = false) {
+function updateCellDisplay(r, c) {
   const cell = boardElement.querySelector(`[data-row="${r}"][data-col="${c}"]`);
   const cellData = board[r][c];
   cell.className = 'cell';
@@ -125,7 +125,7 @@ function updateCellDisplay(r, c, isHitMine = false) {
     cell.classList.add('cell-open');
     if (cellData.type === 'mine') {
       cell.classList.add('cell-mine');
-      if (isHitMine) {
+      if (cellData.hitMine) {
         cell.classList.add('cell-mine-hit');
       }
       cell.textContent = '💣';
@@ -152,7 +152,8 @@ function openCell(r, c) {
 
   // Якщо натрапили на міну — одразу зупиняємо гру
   if (cell.type === 'mine') {
-    updateCellDisplay(r, c, true);
+    cell.hitMine = true;
+    updateCellDisplay(r, c);
     gameOver(false);
     return;
   }
@@ -219,20 +220,18 @@ function gameOver(isWin) {
   if (!isWin) {
     for (let r = 0; r < gameState.rows; r++) {
       for (let c = 0; c < gameState.cols; c++) {
-        const isHit = board[r][c].classList?.contains?.('cell-mine-hit');
-        const existingEl = boardElement.querySelector(`[data-row="${r}"][data-col="${c}"]`);
-        const alreadyHit = existingEl ? existingEl.classList.contains('cell-mine-hit') : Boolean(isHit);
-
         if (board[r][c].type === 'mine' && board[r][c].state !== 'flagged') {
           board[r][c].state = 'opened';
-          updateCellDisplay(r, c, alreadyHit);
+          updateCellDisplay(r, c);
         }
       }
     }
 
+    overlay.classList.remove('is-win');
     overlayText.textContent = 'Ви програли! Ви натрапили на міну 💥';
     overlay.classList.add('show');
   } else {
+    overlay.classList.add('is-win');
     overlayText.textContent = 'Вітаємо! Ви перемогли! 🎉';
     overlay.classList.add('show');
   }
@@ -241,7 +240,7 @@ function gameOver(isWin) {
 // Нова гра
 function startNewGame() {
   stopTimer();
-  overlay.classList.remove('show');
+  overlay.classList.remove('show', 'is-win');
   gameState.status = 'process';
   gameState.gameTime = 0;
   flagsPlaced = 0;
