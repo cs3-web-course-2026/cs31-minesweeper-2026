@@ -1,249 +1,133 @@
-// Крок 1: Моделювання даних
-const gameState = {
-  rows: 10,
-  cols: 10,
-  minesCount: 15,
-  status: 'process', // 'process', 'win', 'lose'
-  gameTime: 0,
-  timerId: null,
-};
-
-let board = [];
-let flagsPlaced = 0;
-
-// DOM Елементи
-const boardElement = document.getElementById('game-board');
-const timerElement = document.getElementById('timer');
-const flagsCounterElement = document.getElementById('flags-counter');
-const startBtn = document.getElementById('start-btn');
-
-// Крок 2: Генерація поля
-function generateField(rows, cols, minesCount) {
-  const newBoard = [];
-  for (let r = 0; r < rows; r++) {
-    const row = [];
-    for (let c = 0; c < cols; c++) {
-      row.push({ type: 'empty', state: 'closed', neighborMines: 0 });
-    }
-    newBoard.push(row);
-  }
-
-  let placedMines = 0;
-  while (placedMines < minesCount) {
-    const r = Math.floor(Math.random() * rows);
-    const c = Math.floor(Math.random() * cols);
-    if (newBoard[r][c].type !== 'mine') {
-      newBoard[r][c].type = 'mine';
-      placedMines++;
-    }
-  }
-  return newBoard;
+* {
+  box-sizing: border-box;
 }
 
-// Крок 3: Підрахунок сусідів
-function countNeighbourMines() {
-  for (let r = 0; r < gameState.rows; r++) {
-    for (let c = 0; c < gameState.cols; c++) {
-      if (board[r][c].type === 'mine') continue;
-      
-      let count = 0;
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          const nr = r + dr;
-          const nc = c + dc;
-          if (nr >= 0 && nr < gameState.rows && nc >= 0 && nc < gameState.cols) {
-            if (board[nr][nc].type === 'mine') count++;
-          }
-        }
-      }
-      board[r][c].neighborMines = count;
-    }
-  }
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #e9eef3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Центруємо гру по висоті */
 }
 
-// Крок 4: Таймер
-function startTimer() {
-  clearInterval(gameState.timerId);
-  gameState.gameTime = 0;
-  updateTimerDisplay();
-  gameState.timerId = setInterval(() => {
-    if (gameState.status === 'process') {
-      gameState.gameTime++;
-      updateTimerDisplay();
-    }
-  }, 1000);
+.game {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+  max-width: 100%;
 }
 
-function updateTimerDisplay() {
-  timerElement.textContent = `⏱ ${String(gameState.gameTime).padStart(3, '0')}`;
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-function updateFlagsDisplay() {
-  const remainingFlags = gameState.minesCount - flagsPlaced;
-  flagsCounterElement.textContent = `🚩 ${remainingFlags}`;
+.game-indicator {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 1.2rem;
 }
 
-// Крок 5: Рендеринг
-function renderBoard() {
-  boardElement.innerHTML = '';
-  for (let r = 0; r < gameState.rows; r++) {
-    for (let c = 0; c < gameState.cols; c++) {
-      const cell = document.createElement('button');
-      cell.classList.add('cell');
-      cell.dataset.row = r;
-      cell.dataset.col = c;
-      
-      // Встановлюємо початковий клас
-      if (board[r][c].state === 'closed') cell.classList.add('cell-closed');
-      
-      boardElement.appendChild(cell);
-    }
-  }
+.game-start {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #2c7be5;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
 }
 
-function updateCellDisplay(r, c) {
-  const cell = boardElement.querySelector(`[data-row="${r}"][data-col="${c}"]`);
-  const cellData = board[r][c];
-  
-  cell.className = 'cell'; // скидаємо класи
-  cell.textContent = '';
-
-  if (cellData.state === 'opened') {
-    cell.classList.add('cell-open');
-    if (cellData.type === 'mine') {
-      cell.classList.add('cell-mine');
-      cell.textContent = '💣';
-    } else if (cellData.neighborMines > 0) {
-      cell.textContent = cellData.neighborMines;
-      cell.dataset.value = cellData.neighborMines;
-    }
-  } else if (cellData.state === 'flagged') {
-    cell.classList.add('cell-flag');
-    cell.textContent = '🚩';
-  } else {
-    cell.classList.add('cell-closed');
-  }
+.game-start:hover {
+  background: #1a5fb4;
 }
 
-// Крок 3 (продовження) та Крок 7: Відкриття клітинки (рекурсія)
-function openCell(r, c) {
-  if (gameState.status !== 'process') return;
-  
-  const cell = board[r][c];
-  if (cell.state === 'opened' || cell.state === 'flagged') return;
-
-  cell.state = 'opened';
-  updateCellDisplay(r, c);
-
-  if (cell.type === 'mine') {
-    cell.classList.add('cell-mine-hit');
-    gameOver(false);
-    return;
-  }
-
-  // Рекурсія для порожніх клітинок
-  if (cell.neighborMines === 0) {
-    for (let dr = -1; dr <= 1; dr++) {
-      for (let dc = -1; dc <= 1; dc++) {
-        const nr = r + dr;
-        const nc = c + dc;
-        if (nr >= 0 && nr < gameState.rows && nc >= 0 && nc < gameState.cols) {
-          openCell(nr, nc);
-        }
-      }
-    }
-  }
-  checkWin();
+/* ОСЬ ГОЛОВНЕ ВИПРАВЛЕННЯ ДЛЯ СІТКИ */
+.game-board {
+  display: grid;
+  /* Фіксуємо розмір клітинки в 30px, щоб вона не розтягувалась */
+  grid-template-columns: repeat(10, 30px); 
+  gap: 4px;
+  background: #dfe6ec; /* Легкий фон для всієї сітки */
+  padding: 4px;
+  border-radius: 8px;
 }
 
-// Крок 4 (продовження): Прапорці
-function toggleFlag(r, c) {
-  if (gameState.status !== 'process') return;
-  
-  const cell = board[r][c];
-  if (cell.state === 'opened') return;
-
-  if (cell.state === 'closed') {
-    if (flagsPlaced < gameState.minesCount) {
-      cell.state = 'flagged';
-      flagsPlaced++;
-    }
-  } else if (cell.state === 'flagged') {
-    cell.state = 'closed';
-    flagsPlaced--;
-  }
-  updateCellDisplay(r, c);
-  updateFlagsDisplay();
+.cell {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  user-select: none;
+  padding: 0;
+  transition: background 0.1s;
 }
 
-// Крок 8: Завершення гри
-function checkWin() {
-  let closedCells = 0;
-  for (let r = 0; r < gameState.rows; r++) {
-    for (let c = 0; c < gameState.cols; c++) {
-      if (board[r][c].state !== 'opened' && board[r][c].type !== 'mine') {
-        closedCells++;
-      }
-    }
-  }
-  if (closedCells === 0) {
-    gameOver(true);
-  }
+/* Стани клітинок (ваш дизайн) */
+.cell-closed {
+  background: #b7c4d0;
 }
 
-function gameOver(isWin) {
-  gameState.status = isWin ? 'win' : 'lose';
-  clearInterval(gameState.timerId);
-  
-  if (isWin) {
-    setTimeout(() => alert('Вітаємо! Ви перемогли! 🎉'), 100);
-  } else {
-    setTimeout(() => alert('Бум! Ви натрапили на міну. Спробуйте ще раз! 💥'), 100);
-    // Відкриваємо всі міни
-    for (let r = 0; r < gameState.rows; r++) {
-      for (let c = 0; c < gameState.cols; c++) {
-        if (board[r][c].type === 'mine' && board[r][c].state !== 'flagged') {
-          board[r][c].state = 'opened';
-          updateCellDisplay(r, c);
-        }
-      }
-    }
-  }
+.cell-closed:hover {
+  background: #a3b3c2;
 }
 
-// Ініціалізація та перезапуск
-function initGame() {
-  gameState.status = 'process';
-  gameState.gameTime = 0;
-  flagsPlaced = 0;
-  updateFlagsDisplay();
-  
-  board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
-  countNeighbourMines();
-  renderBoard();
-  startTimer();
+.cell-open {
+  background: #fff; /* Відкрита клітинка біла */
+  cursor: default;
+  box-shadow: inset 0 0 0 1px #dfe6ec; /* Легка рамка */
 }
 
-// Крок 7: Обробка подій
-boardElement.addEventListener('click', (e) => {
-  if (e.target.classList.contains('cell')) {
-    const r = parseInt(e.target.dataset.row);
-    const c = parseInt(e.target.dataset.col);
-    openCell(r, c);
+/* Прапорці та міни */
+.cell-flag {
+  background: #ffd66b;
+}
+
+.cell-flag-mine {
+  background: #ff9f43;
+}
+
+.cell-mine {
+  background: #ff6b6b;
+  cursor: default;
+}
+
+.cell-mine-hit {
+  background: #d63031;
+  color: #fff;
+}
+
+/* Кольори для цифр */
+.cell-open[data-value="1"] { color: #1976d2; }
+.cell-open[data-value="2"] { color: #388e3c; }
+.cell-open[data-value="3"] { color: #d32f2f; }
+.cell-open[data-value="4"] { color: #7b1fa2; }
+.cell-open[data-value="5"] { color: #ff8f00; }
+.cell-open[data-value="6"] { color: #0097a7; }
+.cell-open[data-value="7"] { color: #212121; }
+.cell-open[data-value="8"] { color: #757575; }
+
+/* Адаптивність для телефонів */
+@media (width <= 480px) {
+  .game-board {
+    grid-template-columns: repeat(10, 24px);
   }
-});
-
-// Блокування контекстного меню та встановлення прапорця
-boardElement.addEventListener('contextmenu', (e) => {
-  e.preventDefault(); // Блокуємо стандартне меню
-  if (e.target.classList.contains('cell')) {
-    const r = parseInt(e.target.dataset.row);
-    const c = parseInt(e.target.dataset.col);
-    toggleFlag(r, c);
+  .cell {
+    width: 24px;
+    height: 24px;
+    font-size: 0.8rem;
   }
-});
-
-startBtn.addEventListener('click', initGame);
-
-// Запуск гри при завантаженні сторінки
-initGame();
+}
