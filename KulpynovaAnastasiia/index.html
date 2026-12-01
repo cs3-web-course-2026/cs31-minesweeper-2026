@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; background: #e9eef3; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-    .game { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 16px rgb(0 0 0 / 10%); max-width: 100%; }
+    .game { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 16px rgb(0 0 0 / 10%); max-width: 100%; position: relative; }
     .game-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
     .game-indicator { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1.2rem; }
     .game-start { padding: 0.5rem 1rem; border: none; border-radius: 8px; background: #2c7be5; color: #fff; cursor: pointer; font-weight: 600; }
@@ -19,6 +19,7 @@
     .cell-closed:hover { background: #a3b3c2; }
     .cell-open { background: #fff; cursor: default; box-shadow: inset 0 0 0 1px #dfe6ec; }
     .cell-flag { background: #ffd66b; }
+    .cell-mine { background: #ff6b6b; cursor: default; }
     .cell-mine-hit { background: #d63031; color: #fff; }
     
     .cell-open[data-value="1"] { color: #1976d2; }
@@ -29,28 +30,47 @@
     .cell-open[data-value="6"] { color: #0097a7; }
     .cell-open[data-value="7"] { color: #212121; }
     .cell-open[data-value="8"] { color: #757575; }
+
+    /* Стиль для повідомлення про кінець гри */
+    .game-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 12px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .game-overlay.show { opacity: 1; pointer-events: auto; }
+    .game-overlay button { margin-top: 1rem; padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; background: #2c7be5; color: white; border: none; border-radius: 8px; }
   </style>
 </head>
 <body>
   <main class="game">
     <header class="game-header">
-      <div class="game-indicator" id="flags-counter">🚩 0</div>
+      <div class="game-indicator" id="flags-counter">🚩 15</div>
       <button class="game-start" id="start-btn" type="button">Нова гра</button>
       <div class="game-indicator" id="timer">⏱ 000</div>
     </header>
     
     <section class="game-board" id="game-board"></section>
+
+    <!-- Вікно кінця гри -->
+    <div class="game-overlay" id="game-overlay">
+      <div id="overlay-text"></div>
+      <button onclick="startNewGame()">Грати знову</button>
+    </div>
   </main>
 
   <script>
-    const gameState = {
-      rows: 10,
-      cols: 10,
-      minesCount: 15,
-      status: 'process',
-      gameTime: 0,
-      timerId: null,
-    };
+    const gameState = { rows: 10, cols: 10, minesCount: 15, status: 'process', gameTime: 0, timerId: null };
     let board = [];
     let flagsPlaced = 0;
 
@@ -58,6 +78,8 @@
     const timerElement = document.getElementById('timer');
     const flagsCounterElement = document.getElementById('flags-counter');
     const startBtn = document.getElementById('start-btn');
+    const overlay = document.getElementById('game-overlay');
+    const overlayText = document.getElementById('overlay-text');
 
     function generateField(rows, cols, minesCount) {
       const newBoard = [];
@@ -87,8 +109,7 @@
           let count = 0;
           for (let dr = -1; dr <= 1; dr++) {
             for (let dc = -1; dc <= 1; dc++) {
-              const nr = r + dr;
-              const nc = c + dc;
+              const nr = r + dr; const nc = c + dc;
               if (nr >= 0 && nr < gameState.rows && nc >= 0 && nc < gameState.cols) {
                 if (board[nr][nc].type === 'mine') count++;
               }
@@ -104,20 +125,12 @@
       gameState.gameTime = 0;
       updateTimerDisplay();
       gameState.timerId = setInterval(() => {
-        if (gameState.status === 'process') {
-          gameState.gameTime++;
-          updateTimerDisplay();
-        }
+        if (gameState.status === 'process') { gameState.gameTime++; updateTimerDisplay(); }
       }, 1000);
     }
 
-    function updateTimerDisplay() {
-      timerElement.textContent = `⏱ ${String(gameState.gameTime).padStart(3, '0')}`;
-    }
-
-    function updateFlagsDisplay() {
-      flagsCounterElement.textContent = `🚩 ${gameState.minesCount - flagsPlaced}`;
-    }
+    function updateTimerDisplay() { timerElement.textContent = `⏱ ${String(gameState.gameTime).padStart(3, '0')}`; }
+    function updateFlagsDisplay() { flagsCounterElement.textContent = `🚩 ${gameState.minesCount - flagsPlaced}`; }
 
     function renderBoard() {
       boardElement.innerHTML = '';
@@ -125,8 +138,7 @@
         for (let c = 0; c < gameState.cols; c++) {
           const cell = document.createElement('button');
           cell.classList.add('cell');
-          cell.dataset.row = r;
-          cell.dataset.col = c;
+          cell.dataset.row = r; cell.dataset.col = c;
           if (board[r][c].state === 'closed') cell.classList.add('cell-closed');
           boardElement.appendChild(cell);
         }
@@ -136,45 +148,38 @@
     function updateCellDisplay(r, c) {
       const cell = boardElement.querySelector(`[data-row="${r}"][data-col="${c}"]`);
       const cellData = board[r][c];
-      cell.className = 'cell';
-      cell.textContent = '';
+      cell.className = 'cell'; cell.textContent = '';
+      
       if (cellData.state === 'opened') {
         cell.classList.add('cell-open');
-        if (cellData.type === 'mine') {
-          cell.classList.add('cell-mine');
-          cell.textContent = '💣';
-        } else if (cellData.neighborMines > 0) {
-          cell.textContent = cellData.neighborMines;
-          cell.dataset.value = cellData.neighborMines;
-        }
-      } else if (cellData.state === 'flagged') {
-        cell.classList.add('cell-flag');
-        cell.textContent = '🚩';
-      } else {
-        cell.classList.add('cell-closed');
-      }
+        if (cellData.type === 'mine') { cell.classList.add('cell-mine'); cell.textContent = '💣'; }
+        else if (cellData.neighborMines > 0) { cell.textContent = cellData.neighborMines; cell.dataset.value = cellData.neighborMines; }
+      } else if (cellData.state === 'flagged') { cell.classList.add('cell-flag'); cell.textContent = '🚩'; }
+      else { cell.classList.add('cell-closed'); }
     }
 
     function openCell(r, c) {
+      // Якщо гра закінчена - ігноруємо кліки
       if (gameState.status !== 'process') return;
+      
       const cell = board[r][c];
       if (cell.state === 'opened' || cell.state === 'flagged') return;
-      cell.state = 'opened';
+      
+      cell.state = 'opened'; 
       updateCellDisplay(r, c);
+      
       if (cell.type === 'mine') {
-        updateCellDisplay(r, c);
-        cell.classList.add('cell-mine-hit');
-        gameOver(false);
+        updateCellDisplay(r, c); 
+        cell.classList.add('cell-mine-hit'); 
+        gameOver(false); 
         return;
       }
+      
       if (cell.neighborMines === 0) {
         for (let dr = -1; dr <= 1; dr++) {
           for (let dc = -1; dc <= 1; dc++) {
-            const nr = r + dr;
-            const nc = c + dc;
-            if (nr >= 0 && nr < gameState.rows && nc >= 0 && nc < gameState.cols) {
-              openCell(nr, nc);
-            }
+            const nr = r + dr; const nc = c + dc;
+            if (nr >= 0 && nr < gameState.rows && nc >= 0 && nc < gameState.cols) { openCell(nr, nc); }
           }
         }
       }
@@ -182,29 +187,21 @@
     }
 
     function toggleFlag(r, c) {
+      // Якщо гра закінчена - ігноруємо кліки
       if (gameState.status !== 'process') return;
+      
       const cell = board[r][c];
       if (cell.state === 'opened') return;
-      if (cell.state === 'closed') {
-        if (flagsPlaced < gameState.minesCount) {
-          cell.state = 'flagged';
-          flagsPlaced++;
-        }
-      } else if (cell.state === 'flagged') {
-        cell.state = 'closed';
-        flagsPlaced--;
-      }
-      updateCellDisplay(r, c);
-      updateFlagsDisplay();
+      if (cell.state === 'closed') { if (flagsPlaced < gameState.minesCount) { cell.state = 'flagged'; flagsPlaced++; } }
+      else if (cell.state === 'flagged') { cell.state = 'closed'; flagsPlaced--; }
+      updateCellDisplay(r, c); updateFlagsDisplay();
     }
 
     function checkWin() {
       let closedCells = 0;
       for (let r = 0; r < gameState.rows; r++) {
         for (let c = 0; c < gameState.cols; c++) {
-          if (board[r][c].state !== 'opened' && board[r][c].type !== 'mine') {
-            closedCells++;
-          }
+          if (board[r][c].state !== 'opened' && board[r][c].type !== 'mine') closedCells++;
         }
       }
       if (closedCells === 0) gameOver(true);
@@ -212,33 +209,39 @@
 
     function gameOver(isWin) {
       gameState.status = isWin ? 'win' : 'lose';
-      clearInterval(gameState.timerId);
+      clearInterval(gameState.timerId); // Зупиняємо таймер
+      
       if (isWin) {
-        setTimeout(() => alert('Вітаємо! Ви перемогли! 🎉'), 100);
+        overlayText.textContent = 'Вітаємо! Ви перемогли! 🎉';
       } else {
-        setTimeout(() => alert('Бум! Ви натрапили на міну. Спробуйте ще раз! 💥'), 100);
+        overlayText.textContent = 'Бум! Ви натрапили на міну 💥';
+        // Показуємо всі міни на полі
         for (let r = 0; r < gameState.rows; r++) {
           for (let c = 0; c < gameState.cols; c++) {
             if (board[r][c].type === 'mine' && board[r][c].state !== 'flagged') {
-              board[r][c].state = 'opened';
+              board[r][c].state = 'opened'; 
               updateCellDisplay(r, c);
             }
           }
         }
       }
+      overlay.classList.add('show'); // Показуємо вікно
     }
 
-    function initGame() {
-      gameState.status = 'process';
-      gameState.gameTime = 0;
+    // Функція для перезапуску (викликається з кнопки на оверлеї та з хедера)
+    function startNewGame() {
+      overlay.classList.remove('show'); // Ховаємо вікно
+      gameState.status = 'process'; 
+      gameState.gameTime = 0; 
       flagsPlaced = 0;
       updateFlagsDisplay();
       board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
-      countNeighbourMines();
-      renderBoard();
+      countNeighbourMines(); 
+      renderBoard(); 
       startTimer();
     }
 
+    // Події
     boardElement.addEventListener('click', (e) => {
       if (e.target.classList.contains('cell')) {
         openCell(parseInt(e.target.dataset.row), parseInt(e.target.dataset.col));
@@ -252,10 +255,10 @@
       }
     });
 
-    startBtn.addEventListener('click', initGame);
+    startBtn.addEventListener('click', startNewGame);
     
-    // Запуск гри
-    initGame();
+    // Ініціалізація при завантаженні
+    startNewGame();
   </script>
 </body>
 </html>
