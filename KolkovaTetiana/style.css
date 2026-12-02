@@ -1,0 +1,260 @@
+:root {
+  --bg-page: #2c3e50;
+  --bg-board: #c0c0c0;
+  --border-light: #ffffff;
+  --border-dark: #808080;
+  --cell-open-bg: #d9d9d9;
+  --mine-hit-bg: #ff3b30;
+  --flag-wrong-bg: #ffd6d6;
+  --cell-size: clamp(28px, 8vw, 38px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-page);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 16px;
+}
+
+/* Головний контейнер гри */
+.game-container {
+  background-color: var(--bg-board);
+  padding: 12px;
+  border-top: 4px solid var(--border-light);
+  border-left: 4px solid var(--border-light);
+  border-right: 4px solid var(--border-dark);
+  border-bottom: 4px solid var(--border-dark);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+/* Хедер: лічильник прапорців, кнопка старту, таймер */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  background-color: var(--bg-board);
+  border-top: 3px solid var(--border-dark);
+  border-left: 3px solid var(--border-dark);
+  border-right: 3px solid var(--border-light);
+  border-bottom: 3px solid var(--border-light);
+}
+
+.counter {
+  background-color: #111111;
+  color: #ff2a2a;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  font-weight: bold;
+  padding: 4px 8px;
+  letter-spacing: 2px;
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-light);
+  border-bottom: 2px solid var(--border-light);
+}
+
+.reset-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.35rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-board);
+  cursor: pointer;
+  border-top: 3px solid var(--border-light);
+  border-left: 3px solid var(--border-light);
+  border-right: 3px solid var(--border-dark);
+  border-bottom: 3px solid var(--border-dark);
+}
+
+.reset-btn:active {
+  border-top: 2px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  transform: translate(1px, 1px);
+}
+
+/* Ігрова сітка */
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
+  border-top: 3px solid var(--border-dark);
+  border-left: 3px solid var(--border-dark);
+  border-right: 3px solid var(--border-light);
+  border-bottom: 3px solid var(--border-light);
+}
+
+/* Базовий стиль клітинки */
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: clamp(0.9rem, 3.2vw, 1.2rem);
+}
+
+/* 1. Закрита клітинка та клітинка з вірним прапорцем */
+.cell.closed,
+.cell.flag {
+  background-color: var(--bg-board);
+  border-top: 3px solid var(--border-light);
+  border-left: 3px solid var(--border-light);
+  border-right: 3px solid var(--border-dark);
+  border-bottom: 3px solid var(--border-dark);
+  cursor: pointer;
+}
+
+.cell.closed:hover {
+  background-color: #cacaca;
+}
+
+/* 2. Помилковий прапорець (поставлений не на міну) */
+.cell.flag-wrong {
+  position: relative;
+  background-color: var(--flag-wrong-bg);
+  border: 1px solid var(--border-dark);
+}
+
+.cell.flag-wrong::after {
+  content: '✕';
+  position: absolute;
+  color: #d00000;
+  font-size: 1.3em;
+  font-weight: 900;
+}
+
+/* 3. Відкрита клітинка */
+.cell.open {
+  background-color: var(--cell-open-bg);
+  border: 1px solid #a0a0a0;
+}
+
+/* 4. Звичайна міна (показана при програші) */
+.cell.mine {
+  background-color: var(--cell-open-bg);
+  border: 1px solid #a0a0a0;
+}
+
+/* 5. Міна, на яку натиснув користувач */
+.cell.mine-exploded {
+  background-color: var(--mine-hit-bg);
+  border: 1px solid #a0a0a0;
+}
+
+/* Класичні кольори цифр */
+.val-1 { color: #0000ff; }
+.val-2 { color: #008000; }
+.val-3 { color: #ff0000; }
+.val-4 { color: #000080; }
+.val-5 { color: #800000; }
+.val-6 { color: #008080; }
+.val-7 { color: #000000; }
+.val-8 { color: #808080; }
+
+/* =========================================
+    Медіазапити
+   ========================================= */
+
+/* Екрани до 480px */
+@media (max-width: 480px) {
+  :root {
+    --cell-size: 32px;
+  }
+
+  body {
+    padding: 8px;
+  }
+
+  .game-container {
+    padding: 8px;
+    border-width: 3px;
+  }
+
+  .game-header {
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    border-width: 2px;
+  }
+
+  .counter {
+    font-size: 1.2rem;
+    padding: 3px 6px;
+    letter-spacing: 1px;
+  }
+
+  .reset-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+    border-width: 2px;
+  }
+
+  .board,
+  .cell.closed,
+  .cell.flag {
+    border-width: 2px;
+  }
+
+  .cell {
+    font-size: 0.95rem;
+  }
+}
+
+/* Екрани до 350px */
+@media (max-width: 350px) {
+  :root {
+    --cell-size: 27px;
+  }
+
+  .counter {
+    font-size: 1.05rem;
+    padding: 2px 4px;
+  }
+
+  .reset-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+
+  .cell {
+    font-size: 0.85rem;
+  }
+}
+
+/* Альбомна орієнтація на телефонах */
+@media (max-height: 450px) and (orientation: landscape) {
+  :root {
+    --cell-size: 28px;
+  }
+
+  body {
+    padding: 6px;
+  }
+
+  .game-container {
+    padding: 8px;
+  }
+
+  .game-header {
+    margin-bottom: 6px;
+    padding: 4px 8px;
+  }
+}
