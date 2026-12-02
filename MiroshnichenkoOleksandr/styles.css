@@ -7,6 +7,7 @@
   --bg-page: #2b2b2b;
   --bg-panel: #c0c0c0;
   --bg-cell-closed: #c0c0c0;
+  --bg-cell-hover: #cacaca;
   --bg-cell-opened: #d8d8d8;
   --bg-cell-exploded: #e53935;
   --bg-counter: #111;
@@ -136,8 +137,10 @@ body {
   align-items: center;
   width: var(--cell-size);
   height: var(--cell-size);
+  font-family: inherit;
   font-size: var(--cell-font-size);
   font-weight: 700;
+  line-height: 1;
   user-select: none;
 }
 
@@ -153,7 +156,7 @@ body {
 }
 
 .cell-closed:hover {
-  background-color: #cacaca;
+  background-color: var(--bg-cell-hover);
 }
 
 .cell-opened,
