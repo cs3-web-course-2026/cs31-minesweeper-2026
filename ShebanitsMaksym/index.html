@@ -34,6 +34,13 @@
           <span aria-hidden="true">↻</span>
           Нова гра
         </button>
+        <label class="difficulty">Рівень
+          <select id="difficulty">
+            <option value="beginner">Початківець</option>
+            <option value="intermediate">Середній</option>
+            <option value="expert">Експерт</option>
+          </select>
+        </label>
       </header>
 
       <section class="board-card" aria-labelledby="board-title">
@@ -97,7 +104,7 @@
 
       <p class="tip"><span aria-hidden="true">💡</span> Ліва кнопка — відкрити клітинку&nbsp; · &nbsp;Права кнопка — встановити прапорець</p>
     </main>
-    <script>
+    <script type="text/plain">
       const cells = [...document.querySelectorAll('.cell')];
       const newGame = document.querySelector('.new-game');
       const counter = document.querySelectorAll('.digital-number')[0];
@@ -146,6 +153,91 @@
       }
       newGame.addEventListener('click', reset);
       reset();
+    </script>
+    <script type="text/plain">
+      (() => {
+        const board = document.querySelector('.board');
+        const difficulty = document.querySelector('#difficulty');
+        const counter = document.querySelectorAll('.digital-number')[0];
+        const clock = document.querySelectorAll('.digital-number')[1];
+        const status = document.querySelector('.status-badge');
+        const newGame = document.querySelector('.new-game');
+        const levels = {
+          beginner: { size: 9, mines: 10 },
+          intermediate: { size: 12, mines: 25 },
+          expert: { size: 16, mines: 40 }
+        };
+        let config, mineSet, cells, flags, seconds, stopped, timer;
+        const neighbours = (index) => {
+          const row = Math.floor(index / config.size), col = index % config.size, result = [];
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const r = row + dr, c = col + dc;
+            if ((dr || dc) && r >= 0 && r < config.size && c >= 0 && c < config.size) result.push(r * config.size + c);
+          }
+          return result;
+        };
+        const adjacentMines = i => neighbours(i).filter(n => mineSet.has(n)).length;
+        function stats() { counter.textContent = String(config.mines - flags).padStart(3, '0'); clock.textContent = String(seconds).padStart(3, '0'); }
+        function reveal(index) {
+          const cell = cells[index];
+          if (stopped || !cell || cell.classList.contains('revealed') || cell.classList.contains('flagged')) return;
+          if (mineSet.has(index)) {
+            cell.className = 'cell mine-hit'; cell.innerHTML = '<span>✹</span>'; stopped = true; clearInterval(timer);
+            mineSet.forEach(m => { cells[m].className = 'cell mine'; cells[m].innerHTML = '<span>✹</span>'; });
+            status.innerHTML = '<i></i> Гру програно'; status.style.color = '#ff8ca0'; return;
+          }
+          const queue = [index], opened = new Set();
+          while (queue.length) {
+            const current = queue.shift();
+            if (opened.has(current) || !cells[current] || cells[current].classList.contains('flagged')) continue;
+            opened.add(current); const cellNow = cells[current], count = adjacentMines(current);
+            cellNow.className = 'cell revealed'; cellNow.innerHTML = count ? '<span class="number-blue">' + count + '</span>' : '';
+            if (!count) neighbours(current).forEach(n => { if (!opened.has(n) && !mineSet.has(n)) queue.push(n); });
+          }
+        }
+        function start() {
+          config = levels[difficulty.value]; mineSet = new Set(); flags = 0; seconds = 0; stopped = false;
+          while (mineSet.size < config.mines) mineSet.add(Math.floor(Math.random() * config.size * config.size));
+          board.innerHTML = ''; board.style.gridTemplateColumns = 'repeat(' + config.size + ', var(--cell-size))';
+          for (let i = 0; i < config.size * config.size; i++) {
+            const cell = document.createElement('button'); cell.className = 'cell covered'; cell.type = 'button'; cell.setAttribute('aria-label', 'Закрита клітинка');
+            cell.addEventListener('click', () => reveal(i));
+            cell.addEventListener('contextmenu', e => { e.preventDefault(); if (stopped || cell.classList.contains('revealed')) return; if (cell.classList.contains('flagged')) { cell.className = 'cell covered'; cell.innerHTML = ''; flags--; } else if (flags < config.mines) { cell.className = 'cell flagged'; cell.innerHTML = '<span>⚑</span>'; flags++; } stats(); });
+            board.appendChild(cell);
+          }
+          cells = [...board.children]; stats(); clearInterval(timer); timer = setInterval(() => { if (!stopped) { seconds++; stats(); } }, 1000);
+        }
+        newGame.addEventListener('click', start); difficulty.addEventListener('change', start); start();
+      })();
+    </script>
+    <script>
+      (() => {
+        const board = document.querySelector('.board'), level = document.querySelector('#difficulty');
+        const counter = document.querySelectorAll('.digital-number')[0], clock = document.querySelectorAll('.digital-number')[1];
+        const status = document.querySelector('.status-badge'), restart = document.querySelector('.new-game');
+        const settings = { beginner: [9, 10], intermediate: [12, 25], expert: [16, 40] };
+        let size, totalMines, mines, cells, flags, opened, seconds, ended, timer;
+        const around = i => { const r = Math.floor(i / size), c = i % size, a = []; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if ((dr || dc) && rr >= 0 && rr < size && cc >= 0 && cc < size) a.push(rr * size + cc); } return a; };
+        const count = i => around(i).filter(x => mines.has(x)).length;
+        function stats() { counter.textContent = String(Math.max(0, totalMines - flags)).padStart(3, '0'); clock.textContent = String(seconds).padStart(3, '0'); }
+        function finish(win) { ended = true; clearInterval(timer); status.innerHTML = '<i></i> ' + (win ? 'Перемога!' : 'Гру програно'); status.style.color = win ? '#8df1c5' : '#ff8ca0'; if (!win) mines.forEach(i => { cells[i].className = 'cell mine'; cells[i].innerHTML = '<span>✹</span>'; }); }
+        function checkWin() { if (opened === size * size - totalMines) finish(true); }
+        function open(i) {
+          if (ended || !cells[i] || cells[i].classList.contains('revealed') || cells[i].classList.contains('flagged')) return;
+          if (mines.has(i)) { cells[i].className = 'cell mine-hit'; cells[i].innerHTML = '<span>✹</span>'; finish(false); return; }
+          const queue = [i], visited = new Set();
+          while (queue.length) { const current = queue.shift(); if (visited.has(current) || !cells[current] || cells[current].classList.contains('revealed') || cells[current].classList.contains('flagged') || mines.has(current)) continue; visited.add(current); opened++; const n = count(current); cells[current].className = 'cell revealed'; cells[current].innerHTML = n ? '<span class="number-blue">' + n + '</span>' : ''; if (!n) around(current).forEach(x => { if (!visited.has(x)) queue.push(x); }); }
+          checkWin();
+        }
+        function start() {
+          [size, totalMines] = settings[level.value]; mines = new Set(); flags = 0; opened = 0; seconds = 0; ended = false;
+          while (mines.size < totalMines) mines.add(Math.floor(Math.random() * size * size));
+          board.innerHTML = ''; board.style.setProperty('--columns', size); board.classList.toggle('large-board', size > 9);
+          for (let i = 0; i < size * size; i++) { const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'cell covered'; cell.setAttribute('aria-label', 'Закрита клітинка'); cell.addEventListener('click', () => open(i)); cell.addEventListener('contextmenu', e => { e.preventDefault(); if (ended || cell.classList.contains('revealed')) return; if (cell.classList.contains('flagged')) { cell.className = 'cell covered'; cell.innerHTML = ''; flags--; } else if (flags < totalMines) { cell.className = 'cell flagged'; cell.innerHTML = '<span>⚑</span>'; flags++; } stats(); }); board.appendChild(cell); }
+          cells = [...board.children]; stats(); clearInterval(timer); timer = setInterval(() => { if (!ended) { seconds++; stats(); } }, 1000);
+        }
+        restart.addEventListener('click', start); level.addEventListener('change', start); start();
+      })();
     </script>
   </body>
 </html>

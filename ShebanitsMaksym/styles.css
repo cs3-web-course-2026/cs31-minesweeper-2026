@@ -38,13 +38,15 @@ h2 { font-size: clamp(20px, 3vw, 26px); }
 .digital-number { color: var(--cyan); font-family: "Courier New", monospace; font-size: 24px; letter-spacing: .08em; }
 .stat-divider { width: 1px; height: 30px; background: var(--line); }
 .new-game { display: flex; align-items: center; gap: 8px; padding: 12px 16px; color: #fff; font-weight: 750; background: var(--purple); border: 0; border-radius: 10px; box-shadow: 0 8px 20px #9a75ff30; cursor: pointer; transition: transform .2s, filter .2s; }
+.difficulty { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.difficulty select { padding: 9px 28px 9px 10px; color: var(--text); background: #11192c; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; cursor: pointer; }
 .new-game:hover { filter: brightness(1.12); transform: translateY(-2px); }
 .new-game span { font-size: 20px; }
 .board-card { margin-top: 34px; padding: clamp(18px, 4vw, 32px); background: linear-gradient(145deg, #1b2540, var(--panel)); border: 1px solid #2b385b; border-radius: 20px; box-shadow: 0 20px 60px #00000030; }
 .status-badge { display: flex; align-items: center; gap: 8px; padding: 8px 11px; color: #8df1c5; font-size: 12px; font-weight: 700; background: #19443780; border: 1px solid #317960; border-radius: 999px; white-space: nowrap; }
 .status-badge i { width: 7px; height: 7px; background: #5ee6ab; border-radius: 50%; box-shadow: 0 0 10px #5ee6ab; }
-.board { display: grid; grid-template-columns: repeat(9, var(--cell-size)); gap: 5px; width: max-content; max-width: 100%; margin: 28px auto 24px; padding: 8px; background: #10182b; border: 1px solid #2c3a60; border-radius: 12px; }
-.cell { display: grid; width: var(--cell-size); height: var(--cell-size); place-items: center; border: 0; border-radius: 6px; font-size: clamp(18px, 4vw, 27px); font-weight: 900; cursor: pointer; transition: transform .15s, filter .15s; }
+.board { display: grid; grid-template-columns: repeat(var(--columns, 9), minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 100%; margin: 28px auto 24px; padding: 8px; background: #10182b; border: 1px solid #2c3a60; border-radius: 12px; }
+.cell { display: grid; width: 100%; aspect-ratio: 1; place-items: center; border: 0; border-radius: 6px; font-size: clamp(14px, 3vw, 27px); font-weight: 900; cursor: pointer; transition: transform .15s, filter .15s; }
 .cell:hover { filter: brightness(1.18); transform: scale(.96); }
 .cell.covered { background: linear-gradient(145deg, #34476e, #263656); border: 2px solid #42557f; box-shadow: inset 0 0 0 1px #18243e; }
 .cell.revealed { background: #202c49; border: 1px solid #2f3d60; color: #f8cc56; }
@@ -60,7 +62,12 @@ h2 { font-size: clamp(20px, 3vw, 26px); }
 
 @media (max-width: 650px) {
   .game-shell { width: min(100% - 20px, 520px); padding-top: 24px; }
-  .game-header { flex-wrap: wrap; }.game-stats { order: 3; width: 100%; justify-content: center; }.new-game { margin-left: auto; }
+  .game-header { flex-wrap: wrap; }.game-stats { order: 3; width: 100%; justify-content: center; }.new-game { margin-left: auto; }.difficulty { order: 4; width: 100%; justify-content: space-between; }
   .board-card { margin-top: 22px; padding: 15px 8px; }.board-heading { align-items: flex-start; }.status-badge { font-size: 0; padding: 9px; }.status-badge i { width: 8px; height: 8px; }
   .board { gap: 3px; padding: 5px; }.cell { border-radius: 4px; }
+}
+
+@media (max-width: 900px) {
+  .board.large-board { --cell-size: clamp(22px, 5.6vw, 42px); gap: 3px; padding: 5px; }
+  .board.large-board .cell { border-width: 1px; border-radius: 4px; font-size: clamp(12px, 3vw, 20px); }
 }
