@@ -5,6 +5,23 @@ const TIMER_INTERVAL_MS = 1000;
 const COUNTER_MAX = 999;
 const FLAG_KEY = 'f';
 
+const CELL_TYPE = Object.freeze({
+  EMPTY: 'empty',
+  MINE: 'mine',
+});
+
+const CELL_STATE = Object.freeze({
+  CLOSED: 'closed',
+  OPENED: 'opened',
+  FLAGGED: 'flagged',
+});
+
+const GAME_STATUS = Object.freeze({
+  PROCESS: 'process',
+  WIN: 'win',
+  LOSE: 'lose',
+});
+
 const NEIGHBOR_OFFSETS = [
   [-1, -1],
   [-1, 0],
@@ -17,22 +34,22 @@ const NEIGHBOR_OFFSETS = [
 ];
 
 const STATUS_FACES = {
-  process: '🙂',
-  win: '😎',
-  lose: '😵',
+  [GAME_STATUS.PROCESS]: '🙂',
+  [GAME_STATUS.WIN]: '😎',
+  [GAME_STATUS.LOSE]: '😵',
 };
 
 const STATUS_MESSAGES = {
-  process: 'Click a cell to open it. Right-click or press F to place a flag.',
-  win: 'You win! All safe cells are opened.',
-  lose: 'Game over! You hit a mine.',
+  [GAME_STATUS.PROCESS]: 'Click a cell to open it. Right-click or press F to place a flag.',
+  [GAME_STATUS.WIN]: 'You win! All safe cells are opened.',
+  [GAME_STATUS.LOSE]: 'Game over! You hit a mine.',
 };
 
 const gameState = {
   rows: ROWS,
   cols: COLS,
   minesCount: MINES_COUNT,
-  status: 'process',
+  status: GAME_STATUS.PROCESS,
   gameTime: 0,
   timerId: null,
 };
@@ -41,9 +58,9 @@ let board = [];
 
 function createCell() {
   return {
-    type: 'empty',
+    type: CELL_TYPE.EMPTY,
     neighborMines: 0,
-    state: 'closed',
+    state: CELL_STATE.CLOSED,
   };
 }
 
@@ -56,8 +73,8 @@ function generateField(rows, cols, minesCount) {
     const col = Math.floor(Math.random() * cols);
     const cell = newBoard[row][col];
 
-    if (cell.type !== 'mine') {
-      cell.type = 'mine';
+    if (cell.type !== CELL_TYPE.MINE) {
+      cell.type = CELL_TYPE.MINE;
       placedMines += 1;
     }
   }
@@ -78,29 +95,35 @@ function getNeighbors(currentBoard, row, col) {
 function countNeighbourMines(currentBoard) {
   currentBoard.forEach((cells, row) => {
     cells.forEach((cell, col) => {
-      if (cell.type === 'empty') {
+      if (cell.type === CELL_TYPE.EMPTY) {
         cell.neighborMines = getNeighbors(currentBoard, row, col).filter(
-          ([neighborRow, neighborCol]) => currentBoard[neighborRow][neighborCol].type === 'mine',
+          ([neighborRow, neighborCol]) => currentBoard[neighborRow][neighborCol].type === CELL_TYPE.MINE,
         ).length;
       }
     });
   });
 }
 
-function getAllCells() {
-  return board.flat();
+function getAllCells(currentBoard) {
+  return currentBoard.flat();
 }
 
-function countFlags() {
-  return getAllCells().filter((cell) => cell.state === 'flagged').length;
+function countFlags(currentBoard) {
+  return getAllCells(currentBoard).filter((cell) => cell.state === CELL_STATE.FLAGGED).length;
 }
 
-function getFlagsLeft() {
-  return gameState.minesCount - countFlags();
+function getFlagsLeft(currentBoard, minesCount) {
+  return minesCount - countFlags(currentBoard);
+}
+
+function isWin(currentBoard) {
+  return getAllCells(currentBoard).every(
+    (cell) => cell.type === CELL_TYPE.MINE || cell.state === CELL_STATE.OPENED,
+  );
 }
 
 function startTimer(onTick) {
-  if (gameState.timerId !== null || gameState.status !== 'process') {
+  if (gameState.timerId !== null || gameState.status !== GAME_STATUS.PROCESS) {
     return;
   }
 
@@ -123,14 +146,14 @@ function finishGame(status) {
 function openCell(row, col) {
   const cell = board[row][col];
 
-  if (gameState.status !== 'process' || cell.state !== 'closed') {
+  if (gameState.status !== GAME_STATUS.PROCESS || cell.state !== CELL_STATE.CLOSED) {
     return;
   }
 
-  cell.state = 'opened';
+  cell.state = CELL_STATE.OPENED;
 
-  if (cell.type === 'mine') {
-    finishGame('lose');
+  if (cell.type === CELL_TYPE.MINE) {
+    finishGame(GAME_STATUS.LOSE);
     return;
   }
 
@@ -144,38 +167,34 @@ function openCell(row, col) {
 function toggleFlag(row, col) {
   const cell = board[row][col];
 
-  if (gameState.status !== 'process' || cell.state === 'opened') {
+  if (gameState.status !== GAME_STATUS.PROCESS || cell.state === CELL_STATE.OPENED) {
     return;
   }
 
-  if (cell.state === 'flagged') {
-    cell.state = 'closed';
-  } else if (getFlagsLeft() > 0) {
-    cell.state = 'flagged';
+  if (cell.state === CELL_STATE.FLAGGED) {
+    cell.state = CELL_STATE.CLOSED;
+  } else if (getFlagsLeft(board, gameState.minesCount) > 0) {
+    cell.state = CELL_STATE.FLAGGED;
   }
-}
-
-function isWin() {
-  return getAllCells().every((cell) => cell.type === 'mine' || cell.state === 'opened');
 }
 
 function checkWin() {
-  if (gameState.status !== 'process' || !isWin()) {
+  if (gameState.status !== GAME_STATUS.PROCESS || !isWin(board)) {
     return;
   }
 
-  getAllCells()
-    .filter((cell) => cell.type === 'mine')
+  getAllCells(board)
+    .filter((cell) => cell.type === CELL_TYPE.MINE)
     .forEach((cell) => {
-      cell.state = 'flagged';
+      cell.state = CELL_STATE.FLAGGED;
     });
 
-  finishGame('win');
+  finishGame(GAME_STATUS.WIN);
 }
 
 function resetGame() {
   stopTimer();
-  gameState.status = 'process';
+  gameState.status = GAME_STATUS.PROCESS;
   gameState.gameTime = 0;
   board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
   countNeighbourMines(board);
@@ -197,25 +216,26 @@ function getMinesLabel(count) {
 }
 
 function getCellView(cell) {
-  const isLost = gameState.status === 'lose';
+  const isLost = gameState.status === GAME_STATUS.LOSE;
+  const isMine = cell.type === CELL_TYPE.MINE;
 
-  if (cell.state === 'opened' && cell.type === 'mine') {
+  if (cell.state === CELL_STATE.OPENED && isMine) {
     return { classNames: ['cell-mine-exploded'], text: '💥', label: 'exploded mine' };
   }
 
-  if (cell.state === 'flagged' && isLost && cell.type === 'empty') {
+  if (cell.state === CELL_STATE.FLAGGED && isLost && !isMine) {
     return { classNames: ['cell-flagged-incorrect'], text: '🚩❌', label: 'incorrectly flagged safe cell' };
   }
 
-  if (cell.state === 'flagged') {
+  if (cell.state === CELL_STATE.FLAGGED) {
     return { classNames: ['cell-flagged'], text: '🚩', label: 'flagged' };
   }
 
-  if (cell.state === 'closed' && isLost && cell.type === 'mine') {
+  if (cell.state === CELL_STATE.CLOSED && isLost && isMine) {
     return { classNames: ['cell-mine'], text: '💣', label: 'mine' };
   }
 
-  if (cell.state === 'opened' && cell.neighborMines > 0) {
+  if (cell.state === CELL_STATE.OPENED && cell.neighborMines > 0) {
     return {
       classNames: ['cell-opened', `cell-number-${cell.neighborMines}`],
       text: String(cell.neighborMines),
@@ -223,7 +243,7 @@ function getCellView(cell) {
     };
   }
 
-  if (cell.state === 'opened') {
+  if (cell.state === CELL_STATE.OPENED) {
     return { classNames: ['cell-opened'], text: '', label: 'opened, empty' };
   }
 
@@ -265,7 +285,7 @@ function renderTimer() {
 }
 
 function renderStatusBar() {
-  flagsCounterElement.textContent = formatCounter(getFlagsLeft());
+  flagsCounterElement.textContent = formatCounter(getFlagsLeft(board, gameState.minesCount));
   restartButton.textContent = STATUS_FACES[gameState.status];
   messageElement.textContent = STATUS_MESSAGES[gameState.status];
   renderTimer();
@@ -292,7 +312,7 @@ function getCellPosition(target) {
 function handleCellAction(target, action) {
   const position = getCellPosition(target);
 
-  if (!position || gameState.status !== 'process') {
+  if (!position || gameState.status !== GAME_STATUS.PROCESS) {
     return;
   }
 
