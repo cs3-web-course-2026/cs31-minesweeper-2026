@@ -37,7 +37,7 @@ const gameState = {
   timerId: null,
 };
 
-let field = [];
+let board = [];
 
 function createCell() {
   return {
@@ -48,13 +48,13 @@ function createCell() {
 }
 
 function generateField(rows, cols, minesCount) {
-  const newField = Array.from({ length: rows }, () => Array.from({ length: cols }, createCell));
+  const newBoard = Array.from({ length: rows }, () => Array.from({ length: cols }, createCell));
   let placedMines = 0;
 
   while (placedMines < minesCount) {
     const row = Math.floor(Math.random() * rows);
     const col = Math.floor(Math.random() * cols);
-    const cell = newField[row][col];
+    const cell = newBoard[row][col];
 
     if (cell.type !== 'mine') {
       cell.type = 'mine';
@@ -62,25 +62,25 @@ function generateField(rows, cols, minesCount) {
     }
   }
 
-  return newField;
+  return newBoard;
 }
 
-function getNeighbors(currentField, row, col) {
+function getNeighbors(currentBoard, row, col) {
   return NEIGHBOR_OFFSETS.map(([rowOffset, colOffset]) => [row + rowOffset, col + colOffset]).filter(
     ([neighborRow, neighborCol]) =>
       neighborRow >= 0 &&
-      neighborRow < currentField.length &&
+      neighborRow < currentBoard.length &&
       neighborCol >= 0 &&
-      neighborCol < currentField[neighborRow].length,
+      neighborCol < currentBoard[neighborRow].length,
   );
 }
 
-function countNeighbourMines(currentField) {
-  currentField.forEach((cells, row) => {
+function countNeighbourMines(currentBoard) {
+  currentBoard.forEach((cells, row) => {
     cells.forEach((cell, col) => {
       if (cell.type === 'empty') {
-        cell.neighborMines = getNeighbors(currentField, row, col).filter(
-          ([neighborRow, neighborCol]) => currentField[neighborRow][neighborCol].type === 'mine',
+        cell.neighborMines = getNeighbors(currentBoard, row, col).filter(
+          ([neighborRow, neighborCol]) => currentBoard[neighborRow][neighborCol].type === 'mine',
         ).length;
       }
     });
@@ -88,7 +88,7 @@ function countNeighbourMines(currentField) {
 }
 
 function getAllCells() {
-  return field.flat();
+  return board.flat();
 }
 
 function countFlags() {
@@ -121,7 +121,7 @@ function finishGame(status) {
 }
 
 function openCell(row, col) {
-  const cell = field[row][col];
+  const cell = board[row][col];
 
   if (gameState.status !== 'process' || cell.state !== 'closed') {
     return;
@@ -135,14 +135,14 @@ function openCell(row, col) {
   }
 
   if (cell.neighborMines === 0) {
-    getNeighbors(field, row, col).forEach(([neighborRow, neighborCol]) => {
+    getNeighbors(board, row, col).forEach(([neighborRow, neighborCol]) => {
       openCell(neighborRow, neighborCol);
     });
   }
 }
 
 function toggleFlag(row, col) {
-  const cell = field[row][col];
+  const cell = board[row][col];
 
   if (gameState.status !== 'process' || cell.state === 'opened') {
     return;
@@ -177,8 +177,8 @@ function resetGame() {
   stopTimer();
   gameState.status = 'process';
   gameState.gameTime = 0;
-  field = generateField(gameState.rows, gameState.cols, gameState.minesCount);
-  countNeighbourMines(field);
+  board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
+  countNeighbourMines(board);
 }
 
 const boardElement = document.getElementById('board');
@@ -233,7 +233,7 @@ function getCellView(cell) {
 function createBoardElement() {
   const fragment = document.createDocumentFragment();
 
-  field.forEach((cells, row) => {
+  board.forEach((cells, row) => {
     cells.forEach((cell, col) => {
       const cellElement = document.createElement('button');
       cellElement.type = 'button';
@@ -248,7 +248,7 @@ function createBoardElement() {
 }
 
 function renderBoard() {
-  field.forEach((cells, row) => {
+  board.forEach((cells, row) => {
     cells.forEach((cell, col) => {
       const cellElement = boardElement.children[row * gameState.cols + col];
       const { classNames, text, label } = getCellView(cell);
@@ -312,6 +312,10 @@ function handleBoardContextMenu(event) {
 }
 
 function handleBoardKeydown(event) {
+  if (event.ctrlKey || event.metaKey || event.altKey) {
+    return;
+  }
+
   if (event.key.toLowerCase() === FLAG_KEY) {
     handleCellAction(event.target, toggleFlag);
   }
