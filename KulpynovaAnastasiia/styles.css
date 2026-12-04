@@ -1,0 +1,96 @@
+/* Стани клітинок */
+
+.cell {
+  user-select: none;
+}
+
+.cell-closed {
+  background: #b7c4d0;
+}
+
+.cell-closed:hover {
+  background: #a3b3c2;
+}
+
+.cell-open {
+  background: #dfe6ec;
+  cursor: default;
+}
+
+.cell-flag {
+  background: #ffd66b;
+}
+
+.cell-flag-mine {
+  background: #ff9f43;
+}
+
+.cell-mine {
+  background: #ff6b6b;
+  cursor: default;
+}
+
+.cell-mine-hit {
+  background: #d63031;
+  color: #fff;
+}
+
+/* Кольори для цифр */
+
+.cell-open[data-value="1"] {
+  color: #1976d2;
+}
+
+.cell-open[data-value="2"] {
+  color: #388e3c;
+}
+
+.cell-open[data-value="3"] {
+  color: #d32f2f;
+}
+
+.cell-open[data-value="4"] {
+  color: #7b1fa2;
+}
+
+.cell-open[data-value="5"] {
+  color: #ff8f00;
+}
+
+.cell-open[data-value="6"] {
+  color: #0097a7;
+}
+
+.cell-open[data-value="7"] {
+  color: #212121;
+}
+
+.cell-open[data-value="8"] {
+  color: #757575;
+}
+
+/* Адаптивність */
+
+@media (width <= 480px) {
+  .game {
+    padding: 0.5rem;
+  }
+
+  .game-header {
+    gap: 0.5rem;
+  }
+
+  .game-indicator {
+    font-size: 1rem;
+  }
+
+  .game-board {
+    grid-template-columns: repeat(10, minmax(24px, 1fr));
+    gap: 3px;
+  }
+
+  .cell {
+    width: 24px;
+    height: 24px;
+  }
+}
