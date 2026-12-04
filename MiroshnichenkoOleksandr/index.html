@@ -5,112 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Minesweeper</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <div class="game-container">
       <header class="status-bar">
-        <span id="mine-counter" class="counter">
-          <span class="sr-only">Mines remaining:</span> 008
+        <span id="mine-counter" class="counter" role="status" aria-live="polite">
+          <span class="sr-only">Flags remaining:</span>
+          <span id="mine-counter-value">015</span>
         </span>
-        <button type="button" class="restart-button" aria-label="Restart game">😵</button>
+        <button type="button" class="restart-button" aria-label="Restart game">🙂</button>
         <span id="timer" class="counter">
-          <span class="sr-only">Elapsed time:</span> 000
+          <span class="sr-only">Elapsed time:</span>
+          <span id="timer-value">000</span>
         </span>
       </header>
 
       <main class="board-wrapper">
-        <div id="board" class="board">
-          <button type="button" class="cell cell-opened" aria-label="Row 1, column 1, opened, empty"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 1, column 2, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-flagged" aria-label="Row 1, column 3, flagged">🚩</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 1, column 4, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Row 1, column 5, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 1, column 6, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 1, column 7, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 1, column 8, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 1, column 9, opened, empty"></button>
-
-          <button type="button" class="cell cell-opened" aria-label="Row 2, column 1, opened, empty"></button>
-          <button type="button" class="cell cell-opened cell-number-2" aria-label="Row 2, column 2, opened, 2 adjacent mines">2</button>
-          <button type="button" class="cell cell-opened cell-number-2" aria-label="Row 2, column 3, opened, 2 adjacent mines">2</button>
-          <button type="button" class="cell cell-opened cell-number-2" aria-label="Row 2, column 4, opened, 2 adjacent mines">2</button>
-          <button type="button" class="cell cell-opened" aria-label="Row 2, column 5, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 2, column 6, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 2, column 7, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 2, column 8, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 2, column 9, opened, empty"></button>
-
-          <button type="button" class="cell cell-opened" aria-label="Row 3, column 1, opened, empty"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 3, column 2, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-mine" aria-label="Row 3, column 3, mine">💣</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 3, column 4, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-flagged-incorrect" aria-label="Row 3, column 5, incorrectly flagged safe cell">🚩❌</button>
-          <button type="button" class="cell cell-opened" aria-label="Row 3, column 6, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 3, column 7, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 3, column 8, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 3, column 9, opened, empty"></button>
-
-          <button type="button" class="cell cell-opened" aria-label="Row 4, column 1, opened, empty"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 4, column 2, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-2" aria-label="Row 4, column 3, opened, 2 adjacent mines">2</button>
-          <button type="button" class="cell cell-opened cell-number-2" aria-label="Row 4, column 4, opened, 2 adjacent mines">2</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 4, column 5, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Row 4, column 6, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 4, column 7, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 4, column 8, opened, empty"></button>
-          <button type="button" class="cell cell-opened" aria-label="Row 4, column 9, opened, empty"></button>
-
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 1, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 2, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 3, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-mine-exploded" aria-label="Row 5, column 4, exploded mine">💥</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 5, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Row 5, column 6, opened, empty"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 7, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 8, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 5, column 9, opened, 1 adjacent mine">1</button>
-
-          <button type="button" class="cell cell-mine" aria-label="Row 6, column 1, mine">💣</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 6, column 2, closed"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 6, column 3, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 6, column 4, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 6, column 5, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened" aria-label="Row 6, column 6, opened, empty"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 6, column 7, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-mine" aria-label="Row 6, column 8, mine">💣</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 6, column 9, closed"></button>
-
-          <button type="button" class="cell cell-closed" aria-label="Row 7, column 1, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 7, column 2, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 7, column 3, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 7, column 4, closed"></button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 7, column 5, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 7, column 6, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-opened cell-number-1" aria-label="Row 7, column 7, opened, 1 adjacent mine">1</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 7, column 8, closed"></button>
-          <button type="button" class="cell cell-mine" aria-label="Row 7, column 9, mine">💣</button>
-
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 1, closed"></button>
-          <button type="button" class="cell cell-mine" aria-label="Row 8, column 2, mine">💣</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 3, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 4, closed"></button>
-          <button type="button" class="cell cell-mine" aria-label="Row 8, column 5, mine">💣</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 6, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 7, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 8, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 8, column 9, closed"></button>
-
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 1, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 2, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 3, closed"></button>
-          <button type="button" class="cell cell-mine" aria-label="Row 9, column 4, mine">💣</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 5, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 6, closed"></button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 7, closed"></button>
-          <button type="button" class="cell cell-mine" aria-label="Row 9, column 8, mine">💣</button>
-          <button type="button" class="cell cell-closed" aria-label="Row 9, column 9, closed"></button>
-        </div>
-        <p id="game-message" class="game-message" role="status" aria-live="polite">Static Board Preview (Lab 1)</p>
+        <div id="board" class="board"></div>
+        <p id="game-message" class="game-message" role="status" aria-live="polite"></p>
       </main>
     </div>
   </body>

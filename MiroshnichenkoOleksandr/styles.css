@@ -1,6 +1,6 @@
 :root {
-  --board-columns: 9;
-  --cell-size: clamp(1.75rem, 8vw, 2.5rem);
+  --board-columns: 10;
+  --cell-size: clamp(1.5rem, 8vw, 2.5rem);
   --cell-font-size: clamp(0.9rem, 4vw, 1.25rem);
   --counter-font-size: clamp(1rem, 4vw, 1.5rem);
   --border-width: 0.1875rem;
