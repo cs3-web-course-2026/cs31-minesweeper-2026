@@ -34,7 +34,7 @@ body {
   border-left: 4px solid var(--border-light);
   border-right: 4px solid var(--border-dark);
   border-bottom: 4px solid var(--border-dark);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 40%);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 40%);
   user-select: none;
 }
 
