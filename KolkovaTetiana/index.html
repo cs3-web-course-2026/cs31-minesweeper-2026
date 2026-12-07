@@ -10,115 +10,18 @@
 
 <body>
   <main class="game-container" aria-label="Гра Сапер">
-    <!-- Хедер гри -->
     <header class="game-header">
-      <div class="counter" aria-label="Кількість прапорців">010</div>
-      <button type="button" class="reset-btn" aria-label="Почати нову гру" title="Нова гра">🙂</button>
-      <div class="counter" aria-label="Таймер гри">042</div>
+      <div id="flags-counter" class="counter" aria-label="Доступні прапорці">015</div>
+      <button type="button" id="reset-btn" class="reset-btn" aria-label="Почати нову гру" title="Нова гра">🙂</button>
+      <div id="timer-display" class="counter" aria-label="Таймер гри">000</div>
     </header>
 
-    <!-- Ігрове поле (демонстрація всіх станів 9x9) -->
-    <section class="board" aria-label="Ігрове поле">
-      <!-- Ряд 1 -->
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell flag" aria-label="Прапорець">🚩</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open"></div>
-      <div class="cell open"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite"></div>
 
-      <!-- Ряд 2 -->
-      <div class="cell open val-1">1</div>
-      <div class="cell mine" aria-label="Міна">💣</div>
-      <div class="cell open val-3">3</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open"></div>
-      <div class="cell closed"></div>
-      <div class="cell flag-wrong" aria-label="Помилковий прапорець">🚩</div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 3 -->
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell mine-exploded" aria-label="Підірвана міна">💥</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open"></div>
-      <div class="cell open"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 4 -->
-      <div class="cell open"></div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open"></div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 5 -->
-      <div class="cell open"></div>
-      <div class="cell open"></div>
-      <div class="cell open"></div>
-      <div class="cell open"></div>
-      <div class="cell open"></div>
-      <div class="cell open val-1">1</div>
-      <div class="cell mine" aria-label="Міна">💣</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 6 -->
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 7 -->
-      <div class="cell closed"></div>
-      <div class="cell flag" aria-label="Прапорець">🚩</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell mine" aria-label="Міна">💣</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell flag" aria-label="Прапорець">🚩</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 8 -->
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-2">2</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell open val-1">1</div>
-      <div class="cell closed"></div>
-
-      <!-- Ряд 9 -->
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-      <div class="cell closed"></div>
-    </section>
+    <section id="board" class="board" aria-label="Ігрове поле"></section>
   </main>
+
+  <script src="script.js"></script>
 </body>
 
 </html>
