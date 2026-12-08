@@ -229,7 +229,7 @@ h2 {
 .cell-flag-correct,
 .cell-flag-wrong {
   border-color: #57739b;
-  color: #ff6b81;
+  color: #ffb1bd;
   background: linear-gradient(145deg, #415d86, var(--cell-closed));
 }
 
