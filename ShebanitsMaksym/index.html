@@ -3,241 +3,142 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Адаптивний інтерфейс гри Сапер" />
-    <title>Minesweeper — Сапер</title>
+    <meta
+      name="description"
+      content="Адаптивний інтерфейс гри Сапер із прикладами всіх станів клітинок"
+    />
+    <title>Сапер — ігрове поле</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="game-shell">
       <header class="game-header">
-        <div class="brand">
-          <span class="brand-icon" aria-hidden="true">✹</span>
+        <div class="game-title">
+          <span class="game-icon" aria-hidden="true">✹</span>
           <div>
             <p class="eyebrow">Класична гра</p>
-            <h1>Minesweeper</h1>
+            <h1>Сапер</h1>
           </div>
         </div>
 
-        <section class="game-stats" aria-label="Статистика гри">
+        <dl class="game-stats" aria-label="Показники гри">
           <div class="stat">
-            <span class="stat-label">Міни</span>
-            <strong class="digital-number">010</strong>
+            <dt>Прапорці</dt>
+            <dd>002</dd>
           </div>
-          <div class="stat-divider" aria-hidden="true"></div>
           <div class="stat">
-            <span class="stat-label">Час</span>
-            <strong class="digital-number">042</strong>
+            <dt>Час</dt>
+            <dd><time datetime="PT42S">00:42</time></dd>
           </div>
-        </section>
+        </dl>
 
         <button class="new-game" type="button">
-          <span aria-hidden="true">↻</span>
-          Нова гра
+          <span aria-hidden="true">↻</span> Нова гра
         </button>
-        <label class="difficulty">Рівень
-          <select id="difficulty">
-            <option value="beginner">Початківець</option>
-            <option value="intermediate">Середній</option>
-            <option value="expert">Експерт</option>
-          </select>
-        </label>
       </header>
 
       <section class="board-card" aria-labelledby="board-title">
         <div class="board-heading">
           <div>
-            <p class="eyebrow">Рівень: початківець</p>
-            <h2 id="board-title">Знайди всі міни</h2>
+            <p class="eyebrow">Поле 9 × 9</p>
+            <h2 id="board-title">Стани клітинок</h2>
           </div>
-          <span class="status-badge"><i></i> Гра триває</span>
+          <p class="board-label">Приклад поля</p>
         </div>
 
-        <div class="board" role="grid" aria-label="Ігрове поле Сапера">
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Порожня відкрита клітинка"></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-green">2</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Порожня відкрита клітинка"></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
+        <ol class="board" aria-label="Ігрове поле 9 на 9 клітинок">
+          <li class="cell cell-open" aria-label="Рядок 1, стовпець 1: відкрита порожня клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 1, стовпець 2: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 1, стовпець 3: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-open" aria-label="Рядок 2, стовпець 1: відкрита порожня клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 2, стовпець 2: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-flag-correct" aria-label="Рядок 2, стовпець 3: прапорець на міні">⚑</li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 3, стовпець 1: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-open cell-two" aria-label="Рядок 3, стовпець 2: відкрита клітинка, дві міни поряд">2</li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 3, стовпець 3: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-flag-wrong" aria-label="Рядок 3, стовпець 7: прапорець без міни">⚑</li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-mine" aria-label="Рядок 4, стовпець 3: відкрита міна">✹</li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-mine-hit" aria-label="Рядок 4, стовпець 6: міна, на яку натиснули">✹</li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-open cell-two" aria-label="Рядок 5, стовпець 4: відкрита клітинка, дві міни поряд">2</li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-flag-correct" aria-label="Рядок 5, стовпець 6: прапорець на міні">⚑</li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 6, стовпець 5: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 9: закрита клітинка"></li>
+        </ol>
 
-          <button class="cell flagged" role="gridcell" aria-label="Прапорець"><span aria-hidden="true">⚑</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-green">2</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell flagged" role="gridcell" aria-label="Прапорець на міні"><span aria-hidden="true">⚑</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-green">2</span></button>
-          <button class="cell mine" role="gridcell" aria-label="Міна"><span aria-hidden="true">✹</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span>1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-blue">1</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
-          <button class="cell revealed" role="gridcell" aria-label="Відкрита клітинка"><span class="number-red">3</span></button>
-          <button class="cell flagged-wrong" role="gridcell" aria-label="Неправильний прапорець"><span aria-hidden="true">⚑</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-          <button class="cell mine-hit" role="gridcell" aria-label="Міна, на яку натиснули"><span aria-hidden="true">✹</span></button>
-          <button class="cell covered" role="gridcell" aria-label="Закрита клітинка"></button>
-        </div>
-
-        <footer class="legend" aria-label="Позначення станів клітинок">
-          <span><i class="legend-cell covered"></i> Закрита</span>
-          <span><i class="legend-cell revealed"></i> Відкрита</span>
-          <span><i class="legend-cell flagged">⚑</i> Прапорець</span>
-          <span><i class="legend-cell mine">✹</i> Міна</span>
-        </footer>
+        <ul class="legend" aria-label="Позначення станів клітинок">
+          <li><span class="legend-swatch cell-closed" aria-hidden="true"></span>Закрита</li>
+          <li><span class="legend-swatch cell-open" aria-hidden="true"></span>Відкрита</li>
+          <li><span class="legend-swatch cell-flag-correct" aria-hidden="true">⚑</span>Прапорець на міні</li>
+          <li><span class="legend-swatch cell-flag-wrong" aria-hidden="true">⚑</span>Прапорець без міни</li>
+          <li><span class="legend-swatch cell-mine" aria-hidden="true">✹</span>Міна</li>
+          <li><span class="legend-swatch cell-mine-hit" aria-hidden="true">✹</span>Натиснута міна</li>
+        </ul>
       </section>
-
-      <p class="tip"><span aria-hidden="true">💡</span> Ліва кнопка — відкрити клітинку&nbsp; · &nbsp;Права кнопка — встановити прапорець</p>
     </main>
-    <script type="text/plain">
-      const cells = [...document.querySelectorAll('.cell')];
-      const newGame = document.querySelector('.new-game');
-      const counter = document.querySelectorAll('.digital-number')[0];
-      const clock = document.querySelectorAll('.digital-number')[1];
-      const status = document.querySelector('.status-badge');
-      const initial = cells.map(c => ({ className: c.className, html: c.innerHTML, label: c.getAttribute('aria-label') }));
-      const mines = new Set([12, 34, 35, 7, 18, 27, 30, 4, 22, 31]);
-      let flags = 0, seconds = 0, stopped = false, timer;
-
-      function stats() {
-        counter.textContent = String(10 - flags).padStart(3, '0');
-        clock.textContent = String(seconds).padStart(3, '0');
-      }
-      function message(text, color) {
-        status.innerHTML = '<i></i> ' + text;
-        status.style.color = color;
-      }
-      function openCell(cell, index) {
-        if (stopped || cell.classList.contains('revealed') || cell.classList.contains('flagged')) return;
-        if (mines.has(index)) {
-          cell.className = 'cell mine-hit'; cell.innerHTML = '<span>✹</span>'; stopped = true;
-          cells.forEach((other, i) => { if (mines.has(i)) { other.className = 'cell mine'; other.innerHTML = '<span>✹</span>'; } });
-          clearInterval(timer); message('Гру програно', '#ff8ca0'); return;
-        }
-        cell.className = 'cell revealed';
-        cell.innerHTML = '<span class="number-blue">' + ((index % 3) + 1) + '</span>';
-      }
-      cells.forEach((cell, index) => {
-        cell.addEventListener('click', () => openCell(cell, index));
-        cell.addEventListener('contextmenu', event => {
-          event.preventDefault();
-          if (stopped || cell.classList.contains('revealed')) return;
-          if (cell.classList.contains('flagged')) { cell.className = 'cell covered'; cell.innerHTML = ''; flags--; }
-          else if (flags < 10) { cell.className = 'cell flagged'; cell.innerHTML = '<span>⚑</span>'; flags++; }
-          stats();
-        });
-      });
-      function reset() {
-        cells.forEach(cell => {
-          cell.className = 'cell covered';
-          cell.innerHTML = '';
-          cell.setAttribute('aria-label', 'Закрита клітинка');
-        });
-        flags = 0; seconds = 0; stopped = false; message('Гра триває', '#8df1c5'); stats(); clearInterval(timer);
-        timer = setInterval(() => { if (!stopped) { seconds++; stats(); } }, 1000);
-      }
-      newGame.addEventListener('click', reset);
-      reset();
-    </script>
-    <script type="text/plain">
-      (() => {
-        const board = document.querySelector('.board');
-        const difficulty = document.querySelector('#difficulty');
-        const counter = document.querySelectorAll('.digital-number')[0];
-        const clock = document.querySelectorAll('.digital-number')[1];
-        const status = document.querySelector('.status-badge');
-        const newGame = document.querySelector('.new-game');
-        const levels = {
-          beginner: { size: 9, mines: 10 },
-          intermediate: { size: 12, mines: 25 },
-          expert: { size: 16, mines: 40 }
-        };
-        let config, mineSet, cells, flags, seconds, stopped, timer;
-        const neighbours = (index) => {
-          const row = Math.floor(index / config.size), col = index % config.size, result = [];
-          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
-            const r = row + dr, c = col + dc;
-            if ((dr || dc) && r >= 0 && r < config.size && c >= 0 && c < config.size) result.push(r * config.size + c);
-          }
-          return result;
-        };
-        const adjacentMines = i => neighbours(i).filter(n => mineSet.has(n)).length;
-        function stats() { counter.textContent = String(config.mines - flags).padStart(3, '0'); clock.textContent = String(seconds).padStart(3, '0'); }
-        function reveal(index) {
-          const cell = cells[index];
-          if (stopped || !cell || cell.classList.contains('revealed') || cell.classList.contains('flagged')) return;
-          if (mineSet.has(index)) {
-            cell.className = 'cell mine-hit'; cell.innerHTML = '<span>✹</span>'; stopped = true; clearInterval(timer);
-            mineSet.forEach(m => { cells[m].className = 'cell mine'; cells[m].innerHTML = '<span>✹</span>'; });
-            status.innerHTML = '<i></i> Гру програно'; status.style.color = '#ff8ca0'; return;
-          }
-          const queue = [index], opened = new Set();
-          while (queue.length) {
-            const current = queue.shift();
-            if (opened.has(current) || !cells[current] || cells[current].classList.contains('flagged')) continue;
-            opened.add(current); const cellNow = cells[current], count = adjacentMines(current);
-            cellNow.className = 'cell revealed'; cellNow.innerHTML = count ? '<span class="number-blue">' + count + '</span>' : '';
-            if (!count) neighbours(current).forEach(n => { if (!opened.has(n) && !mineSet.has(n)) queue.push(n); });
-          }
-        }
-        function start() {
-          config = levels[difficulty.value]; mineSet = new Set(); flags = 0; seconds = 0; stopped = false;
-          while (mineSet.size < config.mines) mineSet.add(Math.floor(Math.random() * config.size * config.size));
-          board.innerHTML = ''; board.style.gridTemplateColumns = 'repeat(' + config.size + ', var(--cell-size))';
-          for (let i = 0; i < config.size * config.size; i++) {
-            const cell = document.createElement('button'); cell.className = 'cell covered'; cell.type = 'button'; cell.setAttribute('aria-label', 'Закрита клітинка');
-            cell.addEventListener('click', () => reveal(i));
-            cell.addEventListener('contextmenu', e => { e.preventDefault(); if (stopped || cell.classList.contains('revealed')) return; if (cell.classList.contains('flagged')) { cell.className = 'cell covered'; cell.innerHTML = ''; flags--; } else if (flags < config.mines) { cell.className = 'cell flagged'; cell.innerHTML = '<span>⚑</span>'; flags++; } stats(); });
-            board.appendChild(cell);
-          }
-          cells = [...board.children]; stats(); clearInterval(timer); timer = setInterval(() => { if (!stopped) { seconds++; stats(); } }, 1000);
-        }
-        newGame.addEventListener('click', start); difficulty.addEventListener('change', start); start();
-      })();
-    </script>
-    <script>
-      (() => {
-        const board = document.querySelector('.board'), level = document.querySelector('#difficulty');
-        const counter = document.querySelectorAll('.digital-number')[0], clock = document.querySelectorAll('.digital-number')[1];
-        const status = document.querySelector('.status-badge'), restart = document.querySelector('.new-game');
-        const settings = { beginner: [9, 10], intermediate: [12, 25], expert: [16, 40] };
-        let size, totalMines, mines, cells, flags, opened, seconds, ended, timer;
-        const around = i => { const r = Math.floor(i / size), c = i % size, a = []; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if ((dr || dc) && rr >= 0 && rr < size && cc >= 0 && cc < size) a.push(rr * size + cc); } return a; };
-        const count = i => around(i).filter(x => mines.has(x)).length;
-        function stats() { counter.textContent = String(Math.max(0, totalMines - flags)).padStart(3, '0'); clock.textContent = String(seconds).padStart(3, '0'); }
-        function finish(win) { ended = true; clearInterval(timer); status.innerHTML = '<i></i> ' + (win ? 'Перемога!' : 'Гру програно'); status.style.color = win ? '#8df1c5' : '#ff8ca0'; if (!win) mines.forEach(i => { cells[i].className = 'cell mine'; cells[i].innerHTML = '<span>✹</span>'; }); }
-        function checkWin() { if (opened === size * size - totalMines) finish(true); }
-        function open(i) {
-          if (ended || !cells[i] || cells[i].classList.contains('revealed') || cells[i].classList.contains('flagged')) return;
-          if (mines.has(i)) { cells[i].className = 'cell mine-hit'; cells[i].innerHTML = '<span>✹</span>'; finish(false); return; }
-          const queue = [i], visited = new Set();
-          while (queue.length) { const current = queue.shift(); if (visited.has(current) || !cells[current] || cells[current].classList.contains('revealed') || cells[current].classList.contains('flagged') || mines.has(current)) continue; visited.add(current); opened++; const n = count(current); cells[current].className = 'cell revealed'; cells[current].innerHTML = n ? '<span class="number-blue">' + n + '</span>' : ''; if (!n) around(current).forEach(x => { if (!visited.has(x)) queue.push(x); }); }
-          checkWin();
-        }
-        function start() {
-          [size, totalMines] = settings[level.value]; mines = new Set(); flags = 0; opened = 0; seconds = 0; ended = false;
-          while (mines.size < totalMines) mines.add(Math.floor(Math.random() * size * size));
-          board.innerHTML = ''; board.style.setProperty('--columns', size); board.classList.toggle('large-board', size > 9);
-          for (let i = 0; i < size * size; i++) { const cell = document.createElement('button'); cell.type = 'button'; cell.className = 'cell covered'; cell.setAttribute('aria-label', 'Закрита клітинка'); cell.addEventListener('click', () => open(i)); cell.addEventListener('contextmenu', e => { e.preventDefault(); if (ended || cell.classList.contains('revealed')) return; if (cell.classList.contains('flagged')) { cell.className = 'cell covered'; cell.innerHTML = ''; flags--; } else if (flags < totalMines) { cell.className = 'cell flagged'; cell.innerHTML = '<span>⚑</span>'; flags++; } stats(); }); board.appendChild(cell); }
-          cells = [...board.children]; stats(); clearInterval(timer); timer = setInterval(() => { if (!ended) { seconds++; stats(); } }, 1000);
-        }
-        restart.addEventListener('click', start); level.addEventListener('change', start); start();
-      })();
-    </script>
   </body>
 </html>
