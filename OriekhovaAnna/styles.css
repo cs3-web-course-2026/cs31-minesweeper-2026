@@ -235,10 +235,23 @@ body {
   border-radius: 0.65rem;
 }
 
+.barbed-divider {
+  margin-bottom: 1rem;
+  font-family: "JetBrains Mono", SFMono-Regular, ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--color-muted);
+  opacity: 0.55;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 .game-main {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.1rem;
 }
 
 .board-frame {
@@ -343,15 +356,16 @@ body {
     0 2px 0 #1f0a03;
 }
 
-.icon-flag {
-  font-size: 1.05em;
-  line-height: 1;
+.cell-svg {
+  width: 68%;
+  height: 68%;
+  display: block;
 }
 
 .icon-wrong {
   position: absolute;
-  right: 0.2rem;
-  bottom: 0.08rem;
+  right: 0.16rem;
+  bottom: 0.04rem;
   font-size: 0.72rem;
   font-weight: 900;
   color: #fca5a5;
@@ -417,6 +431,24 @@ body {
 
   flex-shrink: 0;
   cursor: default;
+}
+
+.easter-eggs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.egg-pill {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-muted);
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
 }
 
 @media (width <= 520px) {
