@@ -261,6 +261,18 @@ body {
   border-radius: 0.65rem;
 }
 
+.status-banner-process {
+  color: var(--color-bone);
+  background-color: rgb(42 48 40 / 70%);
+  border-color: var(--color-border-strong);
+}
+
+.status-banner-win {
+  color: #dcfce7;
+  background-color: rgb(22 101 52 / 50%);
+  border-color: rgb(74 222 128 / 60%);
+}
+
 .barbed-divider {
   margin-bottom: 1rem;
   font-family: "JetBrains Mono", SFMono-Regular, ui-monospace, monospace;
@@ -358,6 +370,22 @@ body {
 
 .cell-number-4 {
   color: #c084fc;
+}
+
+.cell-number-5 {
+  color: #fb923c;
+}
+
+.cell-number-6 {
+  color: #2dd4bf;
+}
+
+.cell-number-7 {
+  color: #e5e7eb;
+}
+
+.cell-number-8 {
+  color: #9ca3af;
 }
 
 /* State 3: Marked Walker (flag on mine) */

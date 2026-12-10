@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Walking Sweeper — Oriekhova Anna</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./script.js"></script>
   </head>
   <body>
     <div class="page">
@@ -37,11 +38,12 @@
           <div class="hud">
             <div class="hud-card" aria-label="Remaining flares counter">
               <span class="hud-label">Flares Left</span>
-              <span class="hud-value">07</span>
+              <span id="mines-counter" class="hud-value">10</span>
             </div>
 
             <button
               type="button"
+              id="restart-button"
               class="restart-button"
               aria-label="Start new survival run"
             >
@@ -51,12 +53,17 @@
 
             <div class="hud-card" aria-label="Outbreak timer">
               <span class="hud-label">Day / Time</span>
-              <span class="hud-value">00:42</span>
+              <span id="timer" class="hud-value">00:00</span>
             </div>
           </div>
 
-          <p class="status-banner" role="status" aria-live="polite">
-            Walkie-Talkie: "We are the walking dead." — Walker triggered in Sector G3!
+          <p
+            id="game-message"
+            class="status-banner status-banner-process"
+            role="status"
+            aria-live="polite"
+          >
+            Walkie-Talkie: "Alexandria perimeter clear. Watch your step, survivor."
           </p>
         </header>
 
@@ -66,128 +73,7 @@
 
         <main class="game-main">
           <section class="board-frame" aria-label="The Walking Sweeper game board">
-            <div class="board">
-              <!-- Row 1 -->
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Marked walker spotted by Daryl">
-                <img src="./images/daryl.jpg" alt="Daryl Dixon" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 2 -->
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Marked walker spotted by Daryl">
-                <img src="./images/daryl.jpg" alt="Daryl Dixon" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 3 -->
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
-                <img src="./images/walker.jpg" alt="Walker" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-mine cell-mine-exploded" aria-label="Triggered walker bite">
-                <img src="./images/walker.jpg" alt="Triggered walker bite" class="cell-portrait cell-portrait-bitten" />
-              </button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 4 -->
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 5 -->
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-wrong" aria-label="False alarm by Carl on empty cell">
-                <img src="./images/carl.jpg" alt="Carl Grimes" class="cell-portrait" />
-                <span class="icon-wrong" aria-hidden="true">×</span>
-              </button>
-              <button type="button" class="cell cell-opened cell-number-3" aria-label="Cleared cell, 3 adjacent walkers">3</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
-                <img src="./images/walker.jpg" alt="Walker" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 6 -->
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-opened cell-number-3" aria-label="Cleared cell, 3 adjacent walkers">3</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
-                <img src="./images/walker.jpg" alt="Walker" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Marked walker spotted by Daryl">
-                <img src="./images/daryl.jpg" alt="Daryl Dixon" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 7 -->
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 8 -->
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
-                <img src="./images/walker.jpg" alt="Walker" class="cell-portrait" />
-              </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-wrong" aria-label="False alarm by Carl on empty cell">
-                <img src="./images/carl.jpg" alt="Carl Grimes" class="cell-portrait" />
-                <span class="icon-wrong" aria-hidden="true">×</span>
-              </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-
-              <!-- Row 9 -->
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
-            </div>
+            <div id="board" class="board"></div>
           </section>
 
           <section class="legend" aria-label="Sector state legend">
