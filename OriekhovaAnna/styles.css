@@ -5,28 +5,27 @@
   --cell-font-size: 1.05rem;
   --animation-duration: 180ms;
 
-  --color-bg: #eef2f6;
-  --color-surface: #fff;
-  --color-panel: #f8fafc;
-  --color-border: #cbd5e1;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
+  --color-bg: #0b0e0b;
+  --color-surface: #151a15;
+  --color-panel: #101410;
+  --color-border: #2f3a2f;
+  --color-ink: #e7e5d8;
+  --color-muted: #9ca38f;
 
-  --color-closed-bg: #dbe4f0;
-  --color-closed-hover: #cdd9ea;
-  --color-closed-border: #94a3b8;
-  --color-opened-bg: #f8fafc;
-  --color-opened-border: #e2e8f0;
+  --color-closed-bg: #262e26;
+  --color-closed-hover: #323c32;
+  --color-closed-border: #465346;
+  --color-opened-bg: #111511;
+  --color-opened-border: #222922;
 
-  --color-accent: #2563eb;
-  --color-accent-hover: #1d4ed8;
-  --color-flag: #ea580c;
-  --color-wrong-bg: #fff7ed;
+  --color-crimson: #991b1b;
+  --color-crimson-bright: #dc2626;
+  --color-amber: #d97706;
+  --color-amber-bright: #f59e0b;
+  --color-moss: #84cc16;
+  --color-wrong-bg: #3b1908;
   --color-wrong-border: #fb923c;
-  --color-mine-bg: #e2e8f0;
-  --color-exploded-bg: #fee2e2;
-  --color-exploded-border: #dc2626;
-  --color-exploded-ink: #b91c1c;
+  --color-exploded-bg: #450a0a;
 }
 
 *,
@@ -41,8 +40,13 @@ body {
   font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   color: var(--color-ink);
   background:
-    radial-gradient(circle at top left, #dbeafe 0%, transparent 45%),
-    radial-gradient(circle at bottom right, #ffedd5 0%, transparent 45%),
+    radial-gradient(circle at 18% 12%, rgb(153 27 27 / 24%) 0%, transparent 42%),
+    radial-gradient(circle at 85% 88%, rgb(77 124 15 / 18%) 0%, transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 1.5%) 0 1px,
+      transparent 1px 4px
+    ),
     var(--color-bg);
 }
 
@@ -56,12 +60,15 @@ body {
 
 .game-shell {
   width: 100%;
-  max-width: 34rem;
+  max-width: 34.5rem;
   padding: 1.5rem;
   background-color: var(--color-surface);
-  border: 2px solid var(--color-ink);
-  border-radius: 1.5rem;
-  box-shadow: 0 10px 0 var(--color-ink);
+  border: 2px solid var(--color-border);
+  border-top: 4px solid var(--color-crimson-bright);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 20px 50px rgb(0 0 0 / 65%),
+    0 0 0 1px rgb(255 255 255 / 4%);
 }
 
 .game-header {
@@ -88,39 +95,50 @@ body {
 .brand-badge {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: 1.25rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.35rem;
   font-weight: 800;
-  color: var(--color-surface);
-  background-color: var(--color-ink);
+  color: var(--color-amber-bright);
+  background-color: var(--color-exploded-bg);
+  border: 1.5px solid var(--color-crimson-bright);
   border-radius: 0.75rem;
+  box-shadow: 0 0 16px rgb(220 38 38 / 28%);
 }
 
 .game-title {
   margin: 0;
-  font-size: 1.35rem;
+  font-family: Oswald, Impact, "Arial Narrow", sans-serif;
+  font-size: 1.55rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
 }
 
 .game-subtitle {
   margin: 0.15rem 0 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--color-muted);
 }
 
-.difficulty-pill {
-  padding: 0.35rem 0.75rem;
-  font-size: 0.72rem;
-  font-weight: 700;
+.warning-tape {
+  padding: 0.32rem 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-accent);
-  background-color: #eff6ff;
-  border: 1.5px solid #bfdbfe;
-  border-radius: 999px;
+  letter-spacing: 0.09em;
+  color: #1c1917;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f59e0b 0 8px,
+    #d97706 8px 16px
+  );
+  border: 1.5px solid #0b0e0b;
+  border-radius: 0.45rem;
+  box-shadow: 2px 2px 0 #0b0e0b;
 }
 
 .hud {
@@ -131,7 +149,7 @@ body {
   padding: 0.75rem;
   background-color: var(--color-panel);
   border: 1.5px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: 0.9rem;
 }
 
 .hud-card {
@@ -141,14 +159,14 @@ body {
   padding: 0.4rem 0.6rem;
   background-color: var(--color-surface);
   border: 1px solid var(--color-opened-border);
-  border-radius: 0.75rem;
+  border-radius: 0.65rem;
 }
 
 .hud-label {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--color-muted);
 }
 
@@ -157,7 +175,7 @@ body {
   font-size: 1.2rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--color-ink);
+  color: var(--color-amber-bright);
 }
 
 .restart-button {
@@ -165,15 +183,17 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.65rem 1.15rem;
+  padding: 0.65rem 1.2rem;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 800;
-  color: var(--color-surface);
-  background-color: var(--color-accent);
-  border: 2px solid var(--color-ink);
-  border-radius: 999px;
-  box-shadow: 0 3px 0 var(--color-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background-color: var(--color-crimson);
+  border: 1.5px solid var(--color-crimson-bright);
+  border-radius: 0.65rem;
+  box-shadow: 0 3px 0 #450a0a;
   cursor: pointer;
   transition:
     transform var(--animation-duration) ease,
@@ -182,18 +202,18 @@ body {
 }
 
 .restart-button:hover {
-  background-color: var(--color-accent-hover);
+  background-color: var(--color-crimson-bright);
   transform: translateY(-1px);
-  box-shadow: 0 4px 0 var(--color-ink);
+  box-shadow: 0 4px 0 #450a0a;
 }
 
 .restart-button:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--color-ink);
+  box-shadow: 0 1px 0 #450a0a;
 }
 
 .restart-button:focus-visible {
-  outline: 3px solid var(--color-flag);
+  outline: 2.5px solid var(--color-amber-bright);
   outline-offset: 2px;
 }
 
@@ -205,13 +225,14 @@ body {
 .status-banner {
   margin: 0;
   padding: 0.55rem 0.85rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   text-align: center;
-  color: var(--color-exploded-ink);
-  background-color: var(--color-exploded-bg);
-  border: 1px solid #fecaca;
-  border-radius: 0.75rem;
+  letter-spacing: 0.02em;
+  color: #fecaca;
+  background-color: rgb(127 29 29 / 45%);
+  border: 1px solid rgb(220 38 38 / 55%);
+  border-radius: 0.65rem;
 }
 
 .game-main {
@@ -226,7 +247,7 @@ body {
   padding: 0.75rem;
   background-color: var(--color-panel);
   border: 1.5px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: 0.9rem;
   overflow-x: auto;
 }
 
@@ -244,11 +265,11 @@ body {
   width: var(--cell-size);
   height: var(--cell-size);
   padding: 0;
-  font-family: inherit;
+  font-family: "JetBrains Mono", SFMono-Regular, ui-monospace, monospace;
   font-size: var(--cell-font-size);
   font-weight: 800;
   line-height: 1;
-  border-radius: 0.45rem;
+  border-radius: 0.4rem;
   user-select: none;
   cursor: pointer;
   transition:
@@ -257,18 +278,18 @@ body {
 }
 
 .cell:focus-visible {
-  outline: 2.5px solid var(--color-accent);
+  outline: 2.5px solid var(--color-amber-bright);
   outline-offset: 2px;
   z-index: 2;
 }
 
-/* State 1: Closed cell */
+/* State 1: Closed unchecked sector */
 .cell-closed {
   background-color: var(--color-closed-bg);
   border: 1.5px solid var(--color-closed-border);
   box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 75%),
-    0 2px 0 var(--color-closed-border);
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 2px 0 #090c09;
 }
 
 .cell-closed:hover {
@@ -276,7 +297,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* State 2: Opened cell */
+/* State 2: Cleared / opened cell */
 .cell-opened {
   color: var(--color-ink);
   background-color: var(--color-opened-bg);
@@ -285,41 +306,41 @@ body {
 }
 
 .cell-number-1 {
-  color: #2563eb;
+  color: var(--color-moss);
 }
 
 .cell-number-2 {
-  color: #15803d;
+  color: var(--color-amber-bright);
 }
 
 .cell-number-3 {
-  color: #dc2626;
+  color: #f87171;
 }
 
 .cell-number-4 {
-  color: #7c3aed;
+  color: #c084fc;
 }
 
-/* State 3: Flagged cell (on mine) */
+/* State 3: Marked Walker (flag on mine) */
 .cell-flagged {
-  color: var(--color-flag);
+  color: var(--color-amber-bright);
 }
 
 .cell-flagged-mine {
-  background-color: #fef3c7;
-  border-color: #f59e0b;
+  background-color: #362205;
+  border-color: var(--color-amber);
   box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 70%),
-    0 2px 0 #d97706;
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 2px 0 #1c1002;
 }
 
-/* State 4: Flagged cell (wrong flag, without mine) */
+/* State 4: False Alarm (flag without mine) */
 .cell-flagged-wrong {
   background-color: var(--color-wrong-bg);
   border-color: var(--color-wrong-border);
   box-shadow:
-    inset 0 2px 0 rgb(255 255 255 / 70%),
-    0 2px 0 #ea580c;
+    inset 0 1px 0 rgb(255 255 255 / 12%),
+    0 2px 0 #1f0a03;
 }
 
 .icon-flag {
@@ -330,29 +351,29 @@ body {
 .icon-wrong {
   position: absolute;
   right: 0.2rem;
-  bottom: 0.1rem;
+  bottom: 0.08rem;
   font-size: 0.72rem;
   font-weight: 900;
-  color: var(--color-exploded-ink);
+  color: #fca5a5;
 }
 
-/* State 5: Regular unexploded mine */
+/* State 5: Walker (regular unexploded mine) */
 .cell-mine {
   color: var(--color-ink);
-  background-color: var(--color-mine-bg);
+  background-color: #1f241f;
   border-color: var(--color-closed-border);
 }
 
-/* State 6: Triggered / exploded mine */
+/* State 6: Bitten / triggered mine */
 .cell-mine-exploded {
-  color: var(--color-exploded-ink);
+  color: #fecaca;
   background-color: var(--color-exploded-bg);
-  border: 2px solid var(--color-exploded-border);
-  box-shadow: 0 0 0 2px rgb(220 38 38 / 20%);
+  border: 2px solid var(--color-crimson-bright);
+  box-shadow: 0 0 12px rgb(220 38 38 / 55%);
 }
 
 .icon-mine {
-  font-size: 1.1em;
+  font-size: 1.08em;
   line-height: 1;
 }
 
@@ -360,16 +381,16 @@ body {
   padding: 0.9rem 1rem;
   background-color: var(--color-panel);
   border: 1.5px solid var(--color-border);
-  border-radius: 1rem;
+  border-radius: 0.9rem;
 }
 
 .legend-title {
   margin: 0 0 0.65rem;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-muted);
+  letter-spacing: 0.1em;
+  color: var(--color-amber-bright);
 }
 
 .legend-list {
@@ -385,7 +406,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-ink);
 }
@@ -407,7 +428,7 @@ body {
 
   .game-shell {
     padding: 0.9rem;
-    border-radius: 1.15rem;
+    border-radius: 1rem;
   }
 
   .board-frame {

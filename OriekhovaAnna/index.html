@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minesweeper — Oriekhova Anna</title>
+    <title>Walker Sweeper — Oriekhova Anna</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -12,202 +12,202 @@
         <header class="game-header">
           <div class="title-row">
             <div class="brand">
-              <span class="brand-badge" aria-hidden="true">M</span>
+              <span class="brand-badge" aria-hidden="true">☣</span>
               <div>
-                <h1 class="game-title">Minesweeper</h1>
-                <p class="game-subtitle">Classic 9×9 Grid · Lab 1 Static UI</p>
+                <h1 class="game-title">Walker Sweeper</h1>
+                <p class="game-subtitle">Alexandria Perimeter · Sector 9×9</p>
               </div>
             </div>
-            <span class="difficulty-pill">Beginner · 10 Mines</span>
+            <span class="warning-tape">Don't Open · Dead Inside</span>
           </div>
 
           <div class="hud">
-            <div class="hud-card" aria-label="Remaining flags counter">
-              <span class="hud-label">Flags</span>
+            <div class="hud-card" aria-label="Remaining flares counter">
+              <span class="hud-label">Markers</span>
               <span class="hud-value">07</span>
             </div>
 
             <button
               type="button"
               class="restart-button"
-              aria-label="Start new game"
+              aria-label="Start new survival run"
             >
               <span class="restart-icon" aria-hidden="true">↻</span>
-              <span>New Game</span>
+              <span>New Run</span>
             </button>
 
-            <div class="hud-card" aria-label="Game timer">
+            <div class="hud-card" aria-label="Survival timer">
               <span class="hud-label">Time</span>
               <span class="hud-value">00:42</span>
             </div>
           </div>
 
           <p class="status-banner" role="status" aria-live="polite">
-            Game over — triggered mine revealed. All cell states shown below.
+            Radio alert: Walker triggered in Sector G3 — stay quiet, survivor.
           </p>
         </header>
 
         <main class="game-main">
-          <section class="board-frame" aria-label="Minesweeper game board">
-            <div class="board" role="grid" aria-label="9 by 9 minefield">
+          <section class="board-frame" aria-label="Walker Sweeper game board">
+            <div class="board" role="grid" aria-label="9 by 9 danger zone">
               <!-- Row 1 -->
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Flagged cell on a mine">
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Marked walker on mine">
                 <span class="icon-flag" aria-hidden="true">⚑</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 2 -->
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Flagged cell on a mine">
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Marked walker on mine">
                 <span class="icon-flag" aria-hidden="true">⚑</span>
               </button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 3 -->
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Unexploded mine">
-                <span class="icon-mine" aria-hidden="true">✹</span>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
+                <span class="icon-mine" aria-hidden="true">☣</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-mine cell-mine-exploded" aria-label="Triggered mine">
-                <span class="icon-mine" aria-hidden="true">✹</span>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-mine cell-mine-exploded" aria-label="Triggered walker bite">
+                <span class="icon-mine" aria-hidden="true">☣</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 4 -->
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 5 -->
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-wrong" aria-label="Wrong flag on empty cell">
+              <button type="button" class="cell cell-closed cell-flagged cell-flagged-wrong" aria-label="False alarm flag on empty cell">
                 <span class="icon-flag" aria-hidden="true">⚑</span>
                 <span class="icon-wrong" aria-hidden="true">×</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-3" aria-label="Opened cell, 3 adjacent mines">3</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Unexploded mine">
-                <span class="icon-mine" aria-hidden="true">✹</span>
+              <button type="button" class="cell cell-opened cell-number-3" aria-label="Cleared cell, 3 adjacent walkers">3</button>
+              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
+                <span class="icon-mine" aria-hidden="true">☣</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 6 -->
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-opened cell-number-3" aria-label="Opened cell, 3 adjacent mines">3</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Unexploded mine">
-                <span class="icon-mine" aria-hidden="true">✹</span>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-opened cell-number-3" aria-label="Cleared cell, 3 adjacent walkers">3</button>
+              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
+                <span class="icon-mine" aria-hidden="true">☣</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Flagged cell on a mine">
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-closed cell-flagged cell-flagged-mine" aria-label="Marked walker on mine">
                 <span class="icon-flag" aria-hidden="true">⚑</span>
               </button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 7 -->
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-opened cell-number-2" aria-label="Opened cell, 2 adjacent mines">2</button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-opened cell-number-2" aria-label="Cleared cell, 2 adjacent walkers">2</button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 8 -->
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-mine" aria-label="Unexploded mine">
-                <span class="icon-mine" aria-hidden="true">✹</span>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-mine" aria-label="Walker lurking">
+                <span class="icon-mine" aria-hidden="true">☣</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-closed cell-flagged cell-flagged-wrong" aria-label="Wrong flag on empty cell">
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-closed cell-flagged cell-flagged-wrong" aria-label="False alarm flag on empty cell">
                 <span class="icon-flag" aria-hidden="true">⚑</span>
                 <span class="icon-wrong" aria-hidden="true">×</span>
               </button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
 
               <!-- Row 9 -->
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened cell-number-1" aria-label="Opened cell, 1 adjacent mine">1</button>
-              <button type="button" class="cell cell-opened" aria-label="Opened empty cell"></button>
-              <button type="button" class="cell cell-closed" aria-label="Closed cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened cell-number-1" aria-label="Cleared cell, 1 adjacent walker">1</button>
+              <button type="button" class="cell cell-opened" aria-label="Cleared empty cell"></button>
+              <button type="button" class="cell cell-closed" aria-label="Unchecked sector cell"></button>
             </div>
           </section>
 
-          <section class="legend" aria-label="Cell state legend">
-            <h2 class="legend-title">Cell States</h2>
+          <section class="legend" aria-label="Sector state legend">
+            <h2 class="legend-title">Survival Guide · Cell States</h2>
             <ul class="legend-list">
               <li class="legend-item">
                 <span class="cell cell-closed legend-swatch" aria-hidden="true"></span>
-                <span>Closed</span>
+                <span>Unchecked (Closed)</span>
               </li>
               <li class="legend-item">
                 <span class="cell cell-opened cell-number-2 legend-swatch" aria-hidden="true">2</span>
-                <span>Opened</span>
+                <span>Cleared (Opened)</span>
               </li>
               <li class="legend-item">
                 <span class="cell cell-closed cell-flagged cell-flagged-mine legend-swatch" aria-hidden="true">
                   <span class="icon-flag">⚑</span>
                 </span>
-                <span>Flag (Mine)</span>
+                <span>Marked Walker (Flag)</span>
               </li>
               <li class="legend-item">
                 <span class="cell cell-closed cell-flagged cell-flagged-wrong legend-swatch" aria-hidden="true">
                   <span class="icon-flag">⚑</span>
                   <span class="icon-wrong">×</span>
                 </span>
-                <span>Wrong Flag</span>
+                <span>False Alarm (Wrong Flag)</span>
               </li>
               <li class="legend-item">
                 <span class="cell cell-opened cell-mine legend-swatch" aria-hidden="true">
-                  <span class="icon-mine">✹</span>
+                  <span class="icon-mine">☣</span>
                 </span>
-                <span>Mine</span>
+                <span>Walker (Mine)</span>
               </li>
               <li class="legend-item">
                 <span class="cell cell-opened cell-mine cell-mine-exploded legend-swatch" aria-hidden="true">
-                  <span class="icon-mine">✹</span>
+                  <span class="icon-mine">☣</span>
                 </span>
-                <span>Triggered Mine</span>
+                <span>Bitten! (Triggered)</span>
               </li>
             </ul>
           </section>
