@@ -282,7 +282,7 @@ body {
 
 .board-frame {
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   padding: 0.75rem;
   background-color: var(--color-panel);
   border: 1.5px solid var(--color-border);
