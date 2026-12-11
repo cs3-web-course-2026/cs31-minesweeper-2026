@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Адаптивний інтерфейс гри Сапер із прикладами всіх станів клітинок"
+    />
+    <title>Сапер — ігрове поле</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div class="game-title">
+          <span class="game-icon" aria-hidden="true">✹</span>
+          <div>
+            <p class="eyebrow">Класична гра</p>
+            <h1>Сапер</h1>
+          </div>
+        </div>
+
+        <dl class="game-stats" aria-label="Показники гри">
+          <div class="stat">
+            <dt>Прапорці</dt>
+            <dd>002</dd>
+          </div>
+          <div class="stat">
+            <dt>Час</dt>
+            <dd><time datetime="PT42S">00:42</time></dd>
+          </div>
+        </dl>
+
+        <button class="new-game" type="button">
+          <span aria-hidden="true">↻</span> Нова гра
+        </button>
+      </header>
+
+      <section class="board-card" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">Поле 9 × 9</p>
+            <h2 id="board-title">Стани клітинок</h2>
+          </div>
+          <p class="board-label">Приклад поля</p>
+        </div>
+
+        <ol class="board" aria-label="Ігрове поле 9 на 9 клітинок">
+          <li class="cell cell-open" aria-label="Рядок 1, стовпець 1: відкрита порожня клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 1, стовпець 2: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 1, стовпець 3: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 1, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-open" aria-label="Рядок 2, стовпець 1: відкрита порожня клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 2, стовпець 2: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-flag-correct" aria-label="Рядок 2, стовпець 3: прапорець на міні">⚑</li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 2, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 3, стовпець 1: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-open cell-two" aria-label="Рядок 3, стовпець 2: відкрита клітинка, дві міни поряд">2</li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 3, стовпець 3: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-flag-wrong" aria-label="Рядок 3, стовпець 7: прапорець без міни">⚑</li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 3, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-mine" aria-label="Рядок 4, стовпець 3: відкрита міна">✹</li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-mine-hit" aria-label="Рядок 4, стовпець 6: міна, на яку натиснули">✹</li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 4, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-open cell-two" aria-label="Рядок 5, стовпець 4: відкрита клітинка, дві міни поряд">2</li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-flag-correct" aria-label="Рядок 5, стовпець 6: прапорець на міні">⚑</li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 5, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-open cell-one" aria-label="Рядок 6, стовпець 5: відкрита клітинка, одна міна поряд">1</li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 6, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 7, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 8, стовпець 9: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 1: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 2: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 3: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 4: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 5: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 6: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 7: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 8: закрита клітинка"></li>
+          <li class="cell cell-closed" aria-label="Рядок 9, стовпець 9: закрита клітинка"></li>
+        </ol>
+
+        <ul class="legend" aria-label="Позначення станів клітинок">
+          <li><span class="legend-swatch cell-closed" aria-hidden="true"></span>Закрита</li>
+          <li><span class="legend-swatch cell-open" aria-hidden="true"></span>Відкрита</li>
+          <li><span class="legend-swatch cell-flag-correct" aria-hidden="true">⚑</span>Прапорець на міні</li>
+          <li><span class="legend-swatch cell-flag-wrong" aria-hidden="true">⚑</span>Прапорець без міни</li>
+          <li><span class="legend-swatch cell-mine" aria-hidden="true">✹</span>Міна</li>
+          <li><span class="legend-swatch cell-mine-hit" aria-hidden="true">✹</span>Натиснута міна</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
