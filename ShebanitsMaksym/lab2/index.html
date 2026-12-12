@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Інтерактивна гра Сапер із таймером і прапорцями" />
+    <title>Сапер - гра</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <div class="game-title">
+          <span class="game-icon" aria-hidden="true">✹</span>
+          <div>
+            <p class="eyebrow">Класична гра</p>
+            <h1>Сапер</h1>
+          </div>
+        </div>
+
+        <dl class="game-stats" aria-label="Показники гри">
+          <div class="stat" role="status" aria-live="polite" aria-atomic="true">
+            <dt>Прапорці</dt>
+            <dd id="flags-count">010</dd>
+          </div>
+          <div class="stat">
+            <dt>Час</dt>
+            <dd><time id="game-time" datetime="PT0S">00:00</time></dd>
+          </div>
+        </dl>
+
+        <button id="new-game" class="new-game" type="button">
+          <span aria-hidden="true">↻</span> Нова гра
+        </button>
+      </header>
+
+      <section class="board-card" aria-labelledby="board-title">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow" id="board-size">Поле 9 × 9 · 10 мін</p>
+            <h2 id="board-title">Ігрове поле</h2>
+          </div>
+          <p class="board-label" id="game-state">Гра триває</p>
+        </div>
+
+        <p id="game-message" class="game-message" role="status" aria-live="polite">
+          Відкрийте клітинку, щоб почати гру.
+        </p>
+
+        <ol id="board" class="board" aria-label="Ігрове поле 9 на 9 клітинок"></ol>
+
+        <div class="board-controls">
+          <button id="flag-mode" class="flag-mode" type="button" aria-pressed="false">
+            ⚑ Режим прапорця
+          </button>
+          <p class="game-help">Лівий клік - відкрити. Правий клік, Shift + клік або режим прапорця - позначити міну.</p>
+        </div>
+
+        <ul class="legend" aria-label="Позначення станів клітинок">
+          <li><span class="legend-swatch cell-closed" aria-hidden="true"></span>Закрита</li>
+          <li><span class="legend-swatch cell-open" aria-hidden="true"></span>Відкрита</li>
+          <li><span class="legend-swatch cell-flagged" aria-hidden="true">⚑</span>Прапорець</li>
+          <li><span class="legend-swatch cell-mine" aria-hidden="true">✹</span>Міна</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
