@@ -439,6 +439,10 @@ function updateHud(triggeredCell = null) {
 
 
 function handleBoardClick(event) {
+  if (gameState.status !== GAME_STATUS.PROCESS) {
+    return;
+  }
+
   const cellButton = event.target.closest('.cell');
 
   if (!cellButton) {
@@ -447,14 +451,11 @@ function handleBoardClick(event) {
 
   const row = Number(cellButton.dataset.row);
   const col = Number(cellButton.dataset.col);
-  const wasInProcess = gameState.status === GAME_STATUS.PROCESS;
 
   openCell(row, col);
 
   const triggeredCell =
-    wasInProcess && gameState.status === GAME_STATUS.LOSE
-      ? { row, col }
-      : null;
+    gameState.status === GAME_STATUS.LOSE ? { row, col } : null;
 
   renderBoard(triggeredCell);
   updateHud(triggeredCell);
@@ -463,6 +464,10 @@ function handleBoardClick(event) {
 
 function handleBoardContextMenu(event) {
   event.preventDefault();
+
+  if (gameState.status !== GAME_STATUS.PROCESS) {
+    return;
+  }
 
   const cellButton = event.target.closest('.cell');
 
