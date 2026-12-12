@@ -47,13 +47,13 @@ const gameState = {
   status: GAME_STATUS.PROCESS,
   gameTime: 0,
   timerId: null,
-  board: [],
-  triggeredCell: null,
 };
 
+let board = [];
 
-function isInBounds(board, row, col) {
-  return row >= 0 && row < board.length && col >= 0 && col < board[0].length;
+
+function isInBounds(grid, row, col) {
+  return row >= 0 && row < grid.length && col >= 0 && col < grid[0].length;
 }
 
 
@@ -193,12 +193,12 @@ function revealAllMines(board) {
 function openCell(row, col) {
   if (
     gameState.status !== GAME_STATUS.PROCESS ||
-    !isInBounds(gameState.board, row, col)
+    !isInBounds(board, row, col)
   ) {
     return;
   }
 
-  const cell = gameState.board[row][col];
+  const cell = board[row][col];
 
   if (cell.state === CELL_STATE.OPENED || cell.state === CELL_STATE.FLAGGED) {
     return;
@@ -209,9 +209,8 @@ function openCell(row, col) {
   if (cell.type === CELL_TYPE.MINE) {
     cell.state = CELL_STATE.OPENED;
     gameState.status = GAME_STATUS.LOSE;
-    gameState.triggeredCell = { row, col };
     stopTimer();
-    revealAllMines(gameState.board);
+    revealAllMines(board);
 
     return;
   }
@@ -224,7 +223,7 @@ function openCell(row, col) {
     }
   }
 
-  if (areAllSafeCellsOpened(gameState.board)) {
+  if (areAllSafeCellsOpened(board)) {
     gameState.status = GAME_STATUS.WIN;
     stopTimer();
   }
@@ -234,18 +233,16 @@ function openCell(row, col) {
 function toggleFlag(row, col) {
   if (
     gameState.status !== GAME_STATUS.PROCESS ||
-    !isInBounds(gameState.board, row, col)
+    !isInBounds(board, row, col)
   ) {
     return;
   }
 
-  const cell = gameState.board[row][col];
+  const cell = board[row][col];
 
   if (cell.state === CELL_STATE.OPENED) {
     return;
   }
-
-  startTimer();
 
   cell.state =
     cell.state === CELL_STATE.CLOSED ? CELL_STATE.FLAGGED : CELL_STATE.CLOSED;
@@ -263,16 +260,16 @@ function createPortraitImage(src, alt, extraClass) {
 }
 
 
-function isTriggeredMine(row, col) {
+function isTriggeredMine(row, col, triggeredCell) {
   return (
-    gameState.triggeredCell !== null &&
-    gameState.triggeredCell.row === row &&
-    gameState.triggeredCell.col === col
+    triggeredCell !== null &&
+    triggeredCell.row === row &&
+    triggeredCell.col === col
   );
 }
 
 
-function buildCellAriaLabel(cell, row, col) {
+function buildCellAriaLabel(cell, row, col, triggeredCell) {
   const position = `Row ${row + 1}, column ${col + 1}`;
 
   if (cell.state === CELL_STATE.FLAGGED) {
@@ -288,7 +285,7 @@ function buildCellAriaLabel(cell, row, col) {
   }
 
   if (cell.type === CELL_TYPE.MINE) {
-    return isTriggeredMine(row, col)
+    return isTriggeredMine(row, col, triggeredCell)
       ? `${position}, triggered walker bite`
       : `${position}, walker lurking`;
   }
@@ -301,10 +298,13 @@ function buildCellAriaLabel(cell, row, col) {
 }
 
 
-function applyCellAppearance(button, cell, row, col) {
+function applyCellAppearance(button, cell, row, col, triggeredCell) {
   button.className = 'cell';
   button.replaceChildren();
-  button.setAttribute('aria-label', buildCellAriaLabel(cell, row, col));
+  button.setAttribute(
+    'aria-label',
+    buildCellAriaLabel(cell, row, col, triggeredCell),
+  );
 
   if (cell.state === CELL_STATE.CLOSED) {
     button.classList.add('cell-closed');
@@ -347,7 +347,7 @@ function applyCellAppearance(button, cell, row, col) {
   if (cell.type === CELL_TYPE.MINE) {
     button.classList.add('cell-mine');
 
-    if (isTriggeredMine(row, col)) {
+    if (isTriggeredMine(row, col, triggeredCell)) {
       button.classList.add('cell-mine-exploded');
       button.append(
         createPortraitImage(
@@ -372,7 +372,10 @@ function applyCellAppearance(button, cell, row, col) {
 }
 
 
-function renderBoard() {
+function renderBoard(triggeredCell = null) {
+  const focusedButton = document.activeElement?.closest?.('.cell');
+  const focusedRow = focusedButton?.dataset.row;
+  const focusedCol = focusedButton?.dataset.col;
   const fragment = document.createDocumentFragment();
 
   for (let row = 0; row < gameState.rows; row++) {
@@ -382,18 +385,23 @@ function renderBoard() {
       button.type = 'button';
       button.dataset.row = String(row);
       button.dataset.col = String(col);
-      applyCellAppearance(button, gameState.board[row][col], row, col);
+      applyCellAppearance(button, board[row][col], row, col, triggeredCell);
       fragment.appendChild(button);
     }
   }
 
   boardElement.replaceChildren(fragment);
+
+  if (focusedRow !== undefined && focusedCol !== undefined) {
+    boardElement
+      .querySelector(`[data-row="${focusedRow}"][data-col="${focusedCol}"]`)
+      ?.focus();
+  }
 }
 
 
-function updateHud() {
-  const remainingFlares =
-    gameState.minesCount - countFlaggedCells(gameState.board);
+function updateHud(triggeredCell = null) {
+  const remainingFlares = gameState.minesCount - countFlaggedCells(board);
 
   minesCounterElement.textContent =
     remainingFlares < 0
@@ -409,16 +417,17 @@ function updateHud() {
   if (gameState.status === GAME_STATUS.WIN) {
     gameMessageElement.classList.add('status-banner-win');
     gameMessageElement.textContent =
-      'Walkie-Talkie: "Alexandria is safe! Every walker marked or cleared."';
+      'Walkie-Talkie: "Alexandria is safe! Every safe sector cleared."';
 
     return;
   }
 
   if (gameState.status === GAME_STATUS.LOSE) {
-    const { row, col } = gameState.triggeredCell;
-    const sector = `${String.fromCharCode(ASCII_UPPERCASE_A + col)}${row + 1}`;
+    const sectorText = triggeredCell
+      ? ` in Sector ${String.fromCharCode(ASCII_UPPERCASE_A + triggeredCell.col)}${triggeredCell.row + 1}`
+      : '';
 
-    gameMessageElement.textContent = `Walkie-Talkie: "We are the walking dead." — Walker triggered in Sector ${sector}!`;
+    gameMessageElement.textContent = `Walkie-Talkie: "We are the walking dead." — Walker triggered${sectorText}!`;
 
     return;
   }
@@ -438,10 +447,17 @@ function handleBoardClick(event) {
 
   const row = Number(cellButton.dataset.row);
   const col = Number(cellButton.dataset.col);
+  const wasInProcess = gameState.status === GAME_STATUS.PROCESS;
 
   openCell(row, col);
-  renderBoard();
-  updateHud();
+
+  const triggeredCell =
+    wasInProcess && gameState.status === GAME_STATUS.LOSE
+      ? { row, col }
+      : null;
+
+  renderBoard(triggeredCell);
+  updateHud(triggeredCell);
 }
 
 
@@ -467,8 +483,7 @@ function initGame() {
   stopTimer();
   gameState.status = GAME_STATUS.PROCESS;
   gameState.gameTime = 0;
-  gameState.triggeredCell = null;
-  gameState.board = generateField(
+  board = generateField(
     gameState.rows,
     gameState.cols,
     gameState.minesCount,

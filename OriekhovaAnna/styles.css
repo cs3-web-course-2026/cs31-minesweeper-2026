@@ -262,9 +262,9 @@ body {
 }
 
 .status-banner-process {
-  color: var(--color-bone);
+  color: var(--color-ink);
   background-color: rgb(42 48 40 / 70%);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border);
 }
 
 .status-banner-win {
