@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сапер</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <div class="game-indicator" id="flags-counter" aria-live="polite">🚩 15</div>
+      <button class="game-start" id="start-btn" type="button">Нова гра</button>
+      <div class="game-indicator" id="timer" aria-live="polite">⏱ 000</div>
+    </header>
+
+    <section class="game-board" id="game-board" aria-label="Ігрове поле"></section>
+
+    <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-text">
+      <div class="overlay-text" id="overlay-text">Ви програли!</div>
+      <button class="overlay-btn" id="overlay-btn" type="button">Грати знову</button>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
