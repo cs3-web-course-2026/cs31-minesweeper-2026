@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minesweeper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <div class="game-indicator" id="flags-counter" aria-label="Кількість прапорців">🚩 0</div>
+      <button class="game-start" id="start-btn" type="button">Нова гра</button>
+      <div class="game-indicator" id="timer" aria-label="Таймер">⏱ 000</div>
+    </header>
+    
+    <section class="game-board" id="game-board" aria-label="Ігрове поле">
+      <!-- Сітка буде генеруватися через JavaScript -->
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
