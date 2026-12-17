@@ -41,12 +41,11 @@ const gameState = {
 };
 
 let board = [];
-let explodedCoords = null;
 
 // Посилання на DOM-елементи
 const boardEl = document.querySelector('.grid-field');
-const flagsCountEl = document.querySelector('#flags-count');
-const timerCountEl = document.querySelector('#timer-count');
+const flagsCountEl = document.querySelector('#flags-value');
+const timerCountEl = document.querySelector('#timer-value');
 const restartBtnEl = document.querySelector('#restart-btn');
 const statusMessageEl = document.querySelector('#game-message');
 
@@ -216,11 +215,9 @@ function openCell(row, col) {
     return;
   }
 
-  startTimer();
   cell.state = CELL_STATE.OPENED;
 
   if (cell.type === CELL_TYPE.MINE) {
-    explodedCoords = { row, col };
     gameState.status = GAME_STATUS.LOSE;
     stopTimer();
     return;
@@ -287,11 +284,7 @@ function applyCellVisualState(button, cell, row, col) {
 
   if (isGameOver && cell.type === CELL_TYPE.MINE) {
     button.classList.add('is-mine');
-    if (
-      explodedCoords &&
-      explodedCoords.row === row &&
-      explodedCoords.col === col
-    ) {
+    if (cell.state === CELL_STATE.OPENED) {
       button.classList.add('is-boom');
       button.setAttribute(
         'aria-label',
@@ -379,7 +372,6 @@ function initGame() {
   stopTimer();
   gameState.status = GAME_STATUS.PROCESS;
   gameState.gameTime = 0;
-  explodedCoords = null;
   board = generateField(gameState.rows, gameState.cols, gameState.minesCount);
   updateTimerDisplay();
   renderBoard();
@@ -395,7 +387,11 @@ if (boardEl) {
 
     const row = Number(tile.dataset.row);
     const col = Number(tile.dataset.col);
+    const wasClosed = board[row][col].state === CELL_STATE.CLOSED;
     openCell(row, col);
+    if (wasClosed) {
+      startTimer();
+    }
     renderBoard();
   });
 
